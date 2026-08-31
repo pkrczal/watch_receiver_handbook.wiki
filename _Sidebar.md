@@ -4,5 +4,5 @@
 
 ## Wear OS
 
-- [[Übersicht|Wear-OS]]
+- [[Übersicht|WearOs]]
   
