@@ -1,6 +1,6 @@
 # Benutzerhandbuch
 
-- [[Home]]
+- [[01 - Erste Schritte]]
 
 ## Wear OS
 
