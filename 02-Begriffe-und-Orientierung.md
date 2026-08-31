@@ -124,21 +124,3 @@ Aus Anwendersicht bedeutet das: Erfasste Daten eines aktiven Erfassungszeitraums
 Der **Remote-Benutzername** ist die Bezeichnung, unter der eine ClinicalWear-Uhr beziehungsweise ein Datenerfassungsgerät im entfernten System geführt wird.
 
 Für Anwender ist er vor allem ein Zuordnungsmerkmal, um das richtige Gerät zu erkennen.
-
-## Merkhilfen für die Oberfläche
-
-**Patient und Fallnummer**  
-Der Patient ist die Person. Die Fallnummer ist nur eine Kennung zu dieser Person.
-
-**Patient und Erfassungszeitraum**  
-Der Patient ist die Person. Der Erfassungszeitraum ist der zeitliche Abschnitt, in dem Daten für diese Person erfasst werden.
-
-**Lokal und Remote**  
-Lokal bedeutet: im Watch Receiver.  
-Remote bedeutet: im entfernten System.
-
-**Lokal sperren und Remote deaktivieren**  
-Lokal sperren beendet nicht automatisch den Zustand im entfernten System.  
-Remote deaktivieren beendet die Erfassung im entfernten System.
-
-🖼️ Bildplatzhalter: [Erfassungszeitraum-Detailansicht mit markierten Bereichen für Status, Patient, Uhr sowie den Aktionen „Lokal sperren“, „Remote deaktivieren“ und „Lokal löschen“]
