@@ -1,0 +1,1 @@
+Hier finden Sie spezifische Informationen zu Bedienung der wearOs-Komponente
