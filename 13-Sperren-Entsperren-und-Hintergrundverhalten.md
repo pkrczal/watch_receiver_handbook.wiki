@@ -1,81 +1,92 @@
 # Sperren, Entsperren und Hintergrundverhalten
 
-Diese Seite beschreibt nur das Verhalten, das im aktuellen Projekt eindeutig sichtbar ist.
+Diese Seite erklärt, was passiert, wenn das Display der Uhr ausgeht, die Uhr gesperrt wird oder ClinicalWear nicht mehr sichtbar im Vordergrund ist.
 
 ## Die wichtigsten Unterschiede
 
-| Situation | Was das für dich bedeutet |
-|---|---|
-| **Bildschirm ist aus / Uhr ist gesperrt** | Die Uhr ist nicht sichtbar. Das bedeutet nicht automatisch, dass die Erfassung beendet ist. |
-| **ClinicalWear-Anwendung ist nicht sichtbar** | Die App ist nicht im Vordergrund. Das bedeutet nicht automatisch, dass sie gestoppt wurde. |
-| **Erfassungszeitraum ist beendet** | Der aktive Zeitraum für den Patienten ist abgelaufen oder vom System als nicht mehr aktiv bewertet. |
-| **Datenerfassung wurde tatsächlich gestoppt** | Die App wurde gesperrt oder der aktive Zeitraum wurde ungültig und die App wurde daraufhin gesperrt. |
+| Situation                           | Was bedeutet das?                                                                                                                  |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Display ist aus**                 | Die Anzeige der Uhr ist ausgeschaltet. Ein laufender Erfassungszeitraum wird dadurch nicht automatisch beendet.                    |
+| **Wear-OS-Uhr ist gesperrt**        | Die Gerätesperre der Uhr ist aktiv. Dies ist nicht dasselbe wie das Sperren innerhalb von ClinicalWear.                            |
+| **ClinicalWear ist nicht sichtbar** | Die App befindet sich nicht im Vordergrund. Das bedeutet nicht automatisch, dass die Datenerfassung beendet wurde.                 |
+| **ClinicalWear ist gesperrt**       | Die Anwendung befindet sich in ihrem eigenen Zustand „GESPERRT“.                                                                   |
+| **Erfassungszeitraum ist beendet**  | Der Erfassungszeitraum ist nicht mehr aktiv. Dies ist unabhängig davon, ob das Display der Uhr gerade ein- oder ausgeschaltet ist. |
 
-## Was passiert im Alltag?
+**Wichtig:** Die normale Bildschirmsperre der Uhr und der Zustand **„GESPERRT“** innerhalb von ClinicalWear sind zwei unterschiedliche Dinge.
 
-### Wenn das Display ausgeht
-Wenn die Uhr dunkel wird, läuft die ClinicalWear-App nicht automatisch aus.  
-Wenn du die App vorher aktiviert hattest, bleibt die Erfassung im Hintergrund weiter aktiv.
+## Wenn das Display ausgeht
 
-### Wenn die Uhr automatisch gesperrt wird
-Die automatische Gerätesperre ist **nicht dasselbe** wie das Beenden der ClinicalWear-Erfassung.  
-Solange die App nicht ausdrücklich gesperrt wurde, ist sie weiterhin aktiv.
+Das Display der Uhr muss während eines aktiven Erfassungszeitraums nicht dauerhaft eingeschaltet bleiben.
 
-### Wenn die Uhr später wieder entsperrt wird
-Nach dem Entsperren bleibt die App in ihrem bisherigen Zustand:
+Wenn das Display automatisch dunkel wird, wird ein laufender Erfassungszeitraum dadurch nicht automatisch beendet.
 
-- **war die App aktiv**, bleibt sie aktiv
-- **war die App gesperrt**, bleibt sie gesperrt
+Sie müssen das Display daher nicht künstlich eingeschaltet halten.
 
-Ein reines Entsperren startet nichts neu.
+## Wenn ClinicalWear nicht mehr sichtbar ist
 
-### Wenn die Anwendung nicht mehr sichtbar im Vordergrund ist
-Die Erfassung wird dadurch nicht automatisch beendet.  
-Die App kann weiterlaufen, auch wenn du sie gerade nicht siehst.
+ClinicalWear muss nicht dauerhaft im Vordergrund geöffnet bleiben.
 
-### Wenn die Anwendung erneut geöffnet wird
-Wenn die App aktiv war, kommst du wieder in die ClinicalWear-App.  
-Wenn die App gesperrt war, siehst du wieder die gesperrte Ansicht.
+Wenn Sie zum Zifferblatt wechseln, eine andere Ansicht der Uhr öffnen oder das Display ausgeht, bedeutet dies nicht automatisch, dass die laufende Datenerfassung beendet wurde.
 
-🖼️ **Bildplatzhalter:** ClinicalWear-App während eines aktiven Erfassungszeitraums kurz bevor die Uhr gesperrt wird.
+Wenn Sie ClinicalWear wieder benötigen, öffnen Sie die App erneut.
 
-🖼️ **Bildplatzhalter:** Ansicht unmittelbar nach dem erneuten Entsperren bzw. erneuten Öffnen der App.
+Weitere Informationen dazu finden Sie unter [Schnell zur ClinicalWear-App](12-Schnell-zur-ClinicalWear-App.md).
 
-## Antworten aus Benutzersicht
+## Wenn Sie ClinicalWear erneut öffnen
 
-**Muss ich die App ständig geöffnet lassen?**  
+Nach dem erneuten Öffnen zeigt ClinicalWear den aktuell verfügbaren Zustand der Anwendung an.
+
+Bei einem weiterhin aktiven Erfassungszeitraum stehen die dafür vorgesehenen Ansichten zur Verfügung.
+
+Ist ClinicalWear dagegen im Zustand **„GESPERRT“**, sehen Sie die gesperrte Ausgangsansicht mit der Möglichkeit zur erneuten Anmeldung beziehungsweise Aktivierung.
+
+## Muss ich etwas erneut starten?
+
+Normalerweise müssen Sie einen Erfassungszeitraum nicht allein deshalb erneut starten, weil:
+
+* das Display ausgegangen ist,
+* die Wear-OS-Uhr gesperrt wurde oder
+* ClinicalWear vorübergehend nicht sichtbar war.
+
+Wenn ClinicalWear nach dem erneuten Öffnen jedoch die gesperrte Ausgangsansicht anzeigt, prüfen Sie den aktuellen Zustand und verwenden Sie gegebenenfalls die vorgesehene Anmeldefunktion.
+
+## Wann ist ClinicalWear tatsächlich gesperrt?
+
+ClinicalWear besitzt eine eigene Funktion zum **Sperren** der Anwendung.
+
+Diese Funktion ist nicht mit der normalen Gerätesperre von Wear OS zu verwechseln.
+
+Wenn ClinicalWear ausdrücklich gesperrt wurde, zeigt die Anwendung anschließend wieder den Zustand **„GESPERRT“** an.
+
+Auch Änderungen oder das Ablaufen des aktiven Erfassungszeitraums können dazu führen, dass ClinicalWear diesen nicht mehr als aktiv verwenden kann.
+
+Die genaue Bedeutung der ClinicalWear-Sperrfunktion sollte deshalb nicht allein aus der Display-Sperre der Uhr abgeleitet werden.
+
+## Was soll ich tun, wenn ich unsicher bin?
+
+Wenn Sie nicht sicher sind, ob ClinicalWear noch für den aktuellen Erfassungszeitraum aktiv ist:
+
+1. Entsperren Sie die Uhr.
+2. Öffnen Sie ClinicalWear erneut.
+3. Prüfen Sie die angezeigte Ansicht.
+4. Wenn die gesperrte Ausgangsansicht angezeigt wird, prüfen Sie den Erfassungszeitraum beziehungsweise verwenden Sie die vorgesehene Anmeldung.
+5. Wenn eine unerwartete Meldung erscheint, beachten Sie [[14 - Meldungen und Problemlösung|14-Meldungen-und-Problemloesung]]
+
+## Häufige Fragen
+
+**Muss ClinicalWear ständig geöffnet bleiben?**
+Nein. Ein Verlassen der sichtbaren App beendet den Erfassungszeitraum nicht automatisch.
+
+**Muss das Display ständig eingeschaltet bleiben?**
 Nein.
 
-**Muss das Display ständig eingeschaltet bleiben?**  
-Nein.
+**Beendet die Wear-OS-Bildschirmsperre die Erfassung?**
+Nein. Die Gerätesperre und der ClinicalWear-Zustand „GESPERRT“ sind voneinander zu unterscheiden.
 
-**Was passiert nach dem erneuten Entsperren?**  
-Die App bleibt in ihrem bisherigen Zustand. Ein Entsperren allein startet nichts neu.
+**Startet das Entsperren der Uhr die Erfassung erneut?**
+Nein. Das Entsperren der Uhr ist lediglich eine Funktion des Geräts.
 
-**Wo lande ich nach dem erneuten Öffnen?**  
-In der ClinicalWear-App im aktuellen Zustand der Sitzung.
+**Wie komme ich nach dem Entsperren wieder zu ClinicalWear?**
+Öffnen Sie ClinicalWear über die Anzeige auf dem Zifferblatt oder über die App-Liste.
 
-**Muss ich etwas erneut starten?**  
-Nur dann, wenn die App gesperrt wurde.
 
-**Was sollte ich tun, wenn die App nach dem Entsperren nicht sichtbar ist?**  
-Öffne ClinicalWear erneut über die App-Liste oder über eine ClinicalWear-Anzeige auf dem Zifferblatt.
-
-## Wann wird wirklich gestoppt?
-
-Die Datenerfassung wird nicht schon dadurch gestoppt, dass die Uhr dunkel ist oder die App nicht sichtbar ist.
-
-Ein tatsächliches Stoppen passiert nur, wenn:
-
-- die App ausdrücklich gesperrt wird, oder
-- der aktive Erfassungszeitraum ungültig wird und die App daraufhin gesperrt wird.
-
-## Offene Punkte für Review
-
-- **Offener Punkt für Review:** Ob der Erfassungszeitraum exakt am Endzeitpunkt endet oder erst beim nächsten Abgleich als beendet erkannt wird.
-- **Offener Punkt für Review:** Was bei einem kompletten Neustart des Geräts im Einzelfall zuerst sichtbar ist, wenn die App vorher aktiv war.
-
-## Hinweis für den Alltag
-
-Wenn du unsicher bist, ob die Erfassung noch läuft, öffne ClinicalWear einfach erneut.  
-Wenn du die gesperrte Ansicht siehst, muss die App erneut aktiviert werden.
