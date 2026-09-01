@@ -6,6 +6,8 @@ Diese Seite erklärt, welche Informationen dort angezeigt werden und wie Sie die
 
 ## Navigation innerhalb der App
 
+### WatchFace
+
 Nach erfolgreicher Aktivierung eines Erfassungszeitraums stehen in der aktuellen ClinicalWear-App mehrere Ansichten zur Verfügung.
 
 
@@ -14,6 +16,7 @@ Nach erfolgreicher Aktivierung eines Erfassungszeitraums stehen in der aktuellen
 
 <img width="600" height="850" alt="IMG_5616" src="https://github.com/user-attachments/assets/803a785c-be05-4f23-8953-a782870ab3b4" />
 
+### App
 
 Durch **Wischen nach links oder rechts** innerhalb der App können Sie zwischen ihnen wechseln. Wie Sie in die App gelangen finden Sie unter [[12 - Schnell zur ClinicalWear-App|12-Schnell-zur-ClinicalWear-App]]
 
