@@ -184,7 +184,7 @@ Die Bedeutung der einzelnen Anzeigen und sinnvolle Schritte bei einer Störung w
 
 ## EDC
 
-**EDC** bezeichnet ein weiteres Zielsystem für die erfassten Daten, welches diese dann in das IS-H hochläd
+**EDC** bezeichnet ein weiteres Zielsystem für die erfassten Daten, welches diese dann in das IS-H hochläd (IMI-EDC)
 
 ## Gerätename
 
