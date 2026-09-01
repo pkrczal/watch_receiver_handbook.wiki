@@ -1,320 +1,159 @@
 # Ansichten und Messungen
 
-Diese Seite beschreibt alle Ansichten, die während eines aktiven Erfassungszeitraums in der Clinical Wear App zu sehen sind, sowie die verfügbaren Messfunktionen.
+Während eines aktiven Erfassungszeitraums stehen in der ClinicalWear-App mehrere Ansichten zur Verfügung. Zwischen diesen Ansichten können Sie durch **Wischen** wechseln.
 
-## Inhaltsverzeichnis
-
-1. [Start der App](#start-der-app)
-2. [Navigation innerhalb der App](#navigation-innerhalb-der-app)
-3. [Schritte & Herzfrequenz-Ansicht](#schritte--herzfrequenz-ansicht)
-4. [Messungen durchführen](#messungen-durchführen)
-   - [Sauerstoffmessung (SpO₂)](#sauerstoffmessung-spo₂)
-   - [Temperaturmessung](#temperaturmessung)
-5. [Daten & Synchronisierung](#daten--synchronisierung)
-6. [Patientendaten löschen](#patientendaten-löschen)
-7. [Woran erkenne ich eine erfolgreiche Messung?](#woran-erkenne-ich-eine-erfolgreiche-messung)
-8. [Wenn eine Messung nicht möglich ist](#wenn-eine-messung-nicht-möglich-ist)
-
----
-
-## Start der App
-
-### Gesperrte Ansicht
-
-Wenn du die App startest, siehst du eine gesperrte Ansicht mit folgenden Elementen:
-
-- **App-Name:** „WatchReceiver v1.0"
-- **Status:** Zeigt „Zustand: LOCKED"
-- **Button:** Ein großer Button mit der Aufschrift „Anmelden"
-
-**Was muss ich tun?**
-Drücke auf den Button „Anmelden". Die App verbindet sich mit dem Server und aktiviert die Messungen.
-
-**Woran erkenne ich, dass die Anmeldung erfolgreich war?**
-Die App wechselt von der gesperrten Ansicht zu einer aktiven Ansicht mit mehreren Seiten. Diese kannst du durch Wischen nach links oder rechts navigieren.
-
----
+Diese Seite erklärt, welche Informationen dort angezeigt werden und wie Sie die vorgesehenen manuellen Messungen durchführen.
 
 ## Navigation innerhalb der App
 
-Nach der Anmeldung kannst du die App durch **Wischen nach links oder rechts** navigieren. Es gibt insgesamt 4 verschiedene Seiten (Ansichten). Oben unten siehst du kleine Punkte, die anzeigen, auf welcher Seite du dich gerade befindest.
+Nach erfolgreicher Aktivierung eines Erfassungszeitraums stehen in der aktuellen ClinicalWear-App mehrere Ansichten zur Verfügung.
 
-**Die 4 Seiten:**
+Durch **Wischen nach links oder rechts** können Sie zwischen ihnen wechseln.
 
-1. **Patientendaten löschen** (Seite 1)
-   - Für die Deaktivierung deiner Erfassung
-   
-2. **Schritte & Herzfrequenz** (Seite 2)
-   - Zeigt aktuelle Schritte und Herzfrequenzdaten
+In der aktuellen Anwendung gibt es Ansichten für:
 
-3. **Messungen durchführen** (Seite 3) ← *Hier startest du Messungen*
-   - Der Button für Sauerstoff- und Temperaturmessungen
+1. die Verwaltung der lokal auf der Uhr gespeicherten Patientendaten,
+2. Aktivitäts- und Herzfrequenzinformationen,
+3. manuelle Sauerstoff- und Temperaturmessungen sowie
+4. Informationen zur Datenübertragung.
 
-4. **Synchronisierungsstatus** (Seite 4)
-   - Zeigt Informationen zur Datenübertragung
+Navigationsmarkierungen zeigen an, auf welcher Ansicht Sie sich gerade befinden.
 
-Du kannst jederzeit zwischen diesen Seiten hin und her wischen.
+<img width="818" height="822" alt="Screenshot 2026-09-01 at 15 51 31" src="https://github.com/user-attachments/assets/b611893c-7b86-4850-814b-e87fa07aa898" />
 
----
+## Aktivität und Herzfrequenz
 
-## Schritte & Herzfrequenz-Ansicht
+Diese Ansicht zeigt Informationen zu den von ClinicalWear erfassten Aktivitäts- und Herzfrequenzdaten.
 
-### Wozu dient diese Ansicht?
+Je nach aktuellem Datenbestand können dort beispielsweise Informationen zu folgenden Bereichen erscheinen:
 
-Diese Ansicht zeigt deine aktuellen Aktivitätsdaten während der aktiven Erfassung.
+* Schritte
+* Herzfrequenz (Einträge)
+* bereits erfasste beziehungsweise verarbeitete Daten
 
-### Welche Informationen sehe ich?
+Die Anzeige dient vor allem dazu, den aktuellen Stand der Datenerfassung auf der Uhr zu kontrollieren.
 
-- **Schritte:** Die Anzahl der Schritte, die die Uhr seit Beginn der Erfassung gezählt hat
-- **Aggregate:** Die Anzahl der erfassten Herzfrequenz-Datensätze
-- **Verarbeitete Aggregate:** Die Anzahl der Datensätze, die bereits verarbeitet wurden
-- **Sperren-Button:** Ein Button am unteren Ende der Ansicht
+<img width="827" height="819" alt="Screenshot 2026-09-01 at 16 29 56" src="https://github.com/user-attachments/assets/8186cdcc-42c0-4524-9064-585b7303a7ea" />
 
-### Welche Aktion kann ich ausführen?
 
-Du kannst auf den Button **„Sperren"** drücken, um die aktive Erfassung zu beenden und die App zu sperren.
+### ClinicalWear sperren
 
-**Warnung:** Bitte verwende diese Funktion nur, wenn du die Erfassung wirklich beenden möchtest!
+Auf dieser Ansicht befindet sich außerdem die Funktion **„Sperren“**.
 
----
+Diese Funktion betrifft den Zustand innerhalb der ClinicalWear-App. Sie ist nicht mit dem automatischen Sperren des Displays oder der Wear-OS-Uhr zu verwechseln.
 
-## Messungen durchführen
+Verwenden Sie die ClinicalWear-Sperrfunktion nur im dafür vorgesehenen Ablauf.
 
-### Beschreibung der Ansicht
+Weitere Informationen finden Sie unter [[13 - Sperren, Entsperren und Hintergrundverhalten|13-Sperren-Entsperren-und-Hintergrundverhalten]]
 
-Diese Seite ist die Hauptseite für Messungen. Du siehst hier:
+## Sauerstoff und Temperatur messen
 
-- **Patientennamen:** Der vollständige Name des Patienten, für den die Messung durchgeführt wird
-- **Button:** Ein Button mit der Aufschrift **„SpO2 / Temp - Messen"**
+Für die manuellen Messungen gibt es eine eigene Ansicht.
 
-🖼️ **Bildplatzhalter:** Screenshot der Messansicht mit dem Button „SpO2 / Temp - Messen" deutlich sichtbar, vor der Messung.
+Dort sehen Sie den aktuell zugeordneten Patienten sowie die Schaltfläche:
 
-### Sauerstoffmessung (SpO₂)
+**„Aktive Messung“**
 
-**Wozu dient diese Messung?**
+<img width="823" height="824" alt="Screenshot 2026-09-01 at 16 38 06" src="https://github.com/user-attachments/assets/1c4534fa-1201-4b1e-bcfb-ae9685aef0ce" />
 
-Die Sauerstoffmessung (SpO₂) misst den Sauerstoffgehalt in deinem Blut. Dieser Wert wird mit Sensoren an der Uhr gemessen.
+Über diese Schaltfläche werden die in ClinicalWear vorgesehenen Sauerstoff- und Temperaturmessungen gestartet.
 
-**Wie starte ich die Messung?**
+### Messung starten
 
-1. Navigiere zur Messungsseite (die 3. Seite)
-2. Drücke auf den Button **„SpO2 / Temp - Messen"**
+1. Wechseln Sie zur Messansicht (sofern nicht schon dort).
+2. Prüfen Sie, ob der richtige Patient angezeigt wird.
+3. Tippen Sie auf **„Aktive Messung“**.
+4. Warten Sie, bis die Messung abgeschlossen ist.
 
-**Was passiert während der Messung?**
+Während der Messung zeigt ClinicalWear an, dass die Messung gerade durchgeführt wird.
 
-- Die Ansicht ändert sich und zeigt die Nachricht: **„Messung erfolgt ..."** mit animierten Punkten (die Punkte vermehren sich für ca. 1-2 Sekunden)
-- Die Uhr arbeitet im Hintergrund
+### Während der Messung
 
-**Wie lange dauert die Messung?**
+Bewegen Sie die Uhr beziehungsweise das Handgelenk während der Messung möglichst wenig und tragen Sie die Uhr so, wie es für die vorgesehene Messung erforderlich ist.
 
-Die Messung dauert bis zu **30 Sekunden**. Dies ist die maximale Zeit, die die Uhr benötigt, um einen Messwert zu erfassen.
+Warten Sie, bis ClinicalWear den Abschluss der Messung anzeigt.
 
-**Was muss ich während der Messung tun?**
+## Sauerstoffmessung (SpO₂)
 
-⚠️ **Wichtig:** Halte die Uhr während der Messung ruhig!
+Bei der SpO₂-Messung wird die **Sauerstoffsättigung** erfasst.
 
-- Halte dein Handgelenk ruhig und bewegungslos
-- Achte darauf, dass die Rückseite der Uhr einen guten Kontakt mit deinem Handgelenk hat
-- Vermeide große Bewegungen oder Schütteln
+Der Benutzer startet diese Messung nicht über eine separate Ansicht, sondern über die gemeinsame Messfunktion.
 
-**Woran erkenne ich, dass die Messung erfolgreich war?**
+ClinicalWear führt den vorgesehenen Messablauf anschließend automatisch aus.
 
-Nach der Messung siehst du eine **Meldung (Toast-Nachricht)** oben oder unten am Bildschirm, die sagt:
+Der Benutzer muss den gemessenen Wert nicht manuell übertragen oder eingeben.
 
-**„Messung war erfolgreich!"**
+## Temperaturmessung
 
-Die Ansicht wechselt dann zurück zur normalen Messungsseite mit dem Button „SpO2 / Temp - Messen".
+Über dieselbe Messfunktion wird außerdem die in ClinicalWear vorgesehene Temperaturmessung durchgeführt.
 
-🖼️ **Bildplatzhalter:** Screenshot der Erfolgsmeldung „Messung war erfolgreich!" deutlich sichtbar.
+Dabei wird die von der Uhr erfasste Haut- beziehungsweise Objekttemperatur für den Erfassungszeitraum gespeichert.
 
-**Was passiert nach einer erfolgreichen Messung?**
-
-- Der gemessene Sauerstoffwert wird auf der Uhr gespeichert
-- Später werden diese Daten an den Server übertragen (siehe Seite „Daten & Synchronisierung")
-- Du kannst eine neue Messung starten, indem du erneut auf den Button drückst
-
-**Offener Punkt für Review:** Können mehrere Messungen hintereinander durchgeführt werden, ohne dass eine Wartezeit nötig ist?
-
----
-
-### Temperaturmessung
-
-**Wozu dient diese Messung?**
-
-Die Temperaturmessung misst die **Hauttemperatur (Objekttemperatur)** und die **Umgebungstemperatur** mit Sensoren an der Uhr.
-
-**Wie starte ich die Messung?**
-
-1. Navigiere zur Messungsseite (die 3. Seite)
-2. Drücke auf denselben Button: **„SpO2 / Temp - Messen"**
-
-**Wichtig:** Die Temperaturmessung wird **zusammen mit der Sauerstoffmessung** durchgeführt. Du drückst nur einen Button, aber beide Messungen laufen nacheinander ab.
-
-**Welche Werte werden gemessen?**
-
-- **Objekttemperatur (Hauttemperatur):** Die Temperatur deiner Haut an dem Ort, wo die Uhr anliegt
-- **Umgebungstemperatur:** Die Temperatur der Luft um die Uhr herum
-
-**Was passiert während der Messung?**
-
-- Die Ansicht zeigt: **„Messung erfolgt ..."** mit animierten Punkten
-- Die Messung läuft automatisch im Hintergrund
-
-**Wie lange dauert die Messung?**
-
-Die Temperaturmessung dauert bis zu **30 Sekunden**, beginnt aber erst **nach** der Sauerstoffmessung.
-
-**Die zeitliche Abfolge:**
-1. Zuerst misst die Uhr den Sauerstoffwert (bis zu 30 Sekunden)
-2. Danach misst die Uhr die Temperatur (bis zu 30 Sekunden)
-3. Insgesamt kann die komplette Messung bis zu **60 Sekunden** dauern
-
-**Was muss ich während der Messung tun?**
-
-⚠️ **Wichtig:** Halte die Uhr während der **gesamten Messung** ruhig!
-
-- Während der Sauerstoffmessung: Halten Sie das Handgelenk ganz ruhig
-- Während der Temperaturmessung: Halten Sie weiterhin ruhig still
-- Bewege dich nicht, bis die Erfolgsmeldung erscheint
-
-**Woran erkenne ich, dass die Messung erfolgreich war?**
-
-Nach beiden Messungen siehst du die Meldung:
-
-**„Messung war erfolgreich!"**
-
-**Was passiert nach einer erfolgreichen Messung?**
-
-- Beide Messwerte (Sauerstoff und Temperatur) werden auf der Uhr gespeichert
-- Die Werte werden später an den Server übertragen
-- Du kannst eine neue Messung starten
-
-🖼️ **Bildplatzhalter:** Screenshot der Messansicht während laufender Messung mit „Messung erfolgt ..." Nachricht.
-
----
-
-## Daten & Synchronisierung
-
-### Wozu dient diese Ansicht?
-
-Diese Seite zeigt den Status der Datenübertragung. Die Uhr sendet die gesammelten Daten regelmäßig an einen Server.
-
-### Welche Informationen sehe ich?
-
-- **Aktion:** Der aktuelle Status der Datenübertragung (z.B. „Synchronisieren", „Warten", etc.)
-- **Zeit:** Die nächste geplante Übertragungszeit
-- **Versuche:** Wie viele Versuche die Uhr bereits unternommen hat, die Daten zu übertragen
-- **Button:** Ein Button „Zurücksetzen" (in seltenen Fällen)
-
-### Was bedeuten die verschiedenen Aktionszustände?
-
-- **Synchronisieren:** Die Uhr sendet gerade Daten an den Server
-- **Warten:** Die Uhr wartet auf den nächsten Übertragungszeitpunkt
-- **Fehler:** Es gab ein Problem bei der Übertragung (z.B. keine Internetverbindung)
-
-**Offener Punkt für Review:** Welche Datenmenge wird pro Übertragung synchronisiert?
-
----
-
-## Patientendaten löschen
-
-### Wozu dient diese Ansicht?
-
-Mit dieser Ansicht kannst du deine Erfassung beenden und alle lokalen Patientendaten von der Uhr löschen.
-
-### Welche Informationen sehe ich?
-
-- Ein großer **roter Button** mit der Aufschrift **„Löschen"**
-- Um den Button herum ein Kreis, der sich langsam füllt
-
-### Welche Aktion kann ich ausführen?
-
-Um die Daten zu löschen, musst du den roten Button **gedrückt halten** (nicht nur kurz antippen).
-
-### Wie lange muss ich den Button gedrückt halten?
-
-Du musst den Button für **10 Sekunden** gedrückt halten. Der Kreis um den Button füllt sich während dieser Zeit. Der Button zeigt auch die verbleibende Zeit in Sekunden an.
-
-### Was passiert während des Löschens?
-
-Während du den Button hältst, siehst du:
-- Der Kreis füllt sich allmählich
-- Der Button zeigt die verbleibende Zeit an (z.B. „9 s", „8 s", etc.)
-- Nach 10 Sekunden ändert sich der Text zu **„Fertig"**
-
-🖼️ **Bildplatzhalter:** Screenshot des roten Löschen-Buttons in verschiedenen Stadien (zu Beginn, in der Mitte, und kurz vor Abschluss).
-
-### Woran erkenne ich, dass das Löschen erfolgreich war?
-
-Nach erfolgreichem Löschen:
-- Du siehst die Meldung: **„Patientendaten wurden gelöscht!"**
-- Die App wechselt zurück zur **gesperrten Ansicht**
-- Du siehst wieder den Button „Anmelden"
-
-**Warnung:** Nach dem Löschen werden alle lokalen Daten von der Uhr entfernt. Stelle sicher, dass die Daten vorher synchronisiert wurden!
-
-**Offener Punkt für Review:** Können gelöschte Daten wiederhergestellt werden?
-
----
+Auch hier ist keine manuelle Eingabe des Messwerts erforderlich.
 
 ## Woran erkenne ich eine erfolgreiche Messung?
 
-### Visuelles Zeichen
+Nach einer erfolgreich abgeschlossenen Messung informiert ClinicalWear den Benutzer über das Ergebnis.
 
-Nach einer Sauerstoff- oder Temperaturmessung erscheint eine **Erfolgsmeldung (Toast-Nachricht)** mit folgendem Text:
-Messung war erfolgreich!
+Falls die aktuelle Anwendung hierfür die Meldung
 
-Diese Meldung erscheint oben oder unten am Bildschirm und verschwindet nach wenigen Sekunden von selbst.
+**„Messung war erfolgreich!“**
 
-### Nach der Meldung
+anzeigt, sollte diese Meldung als eindeutiges Erfolgszeichen verwendet werden.
 
-- Die Ansicht wechselt zurück zur normalen Messungsseite
-- Der Button „SpO2 / Temp - Messen" ist wieder verfügbar
-- Du kannst eine neue Messung starten
+Anschließend steht die normale Messansicht wieder zur Verfügung.
 
-### Speicherung der Daten
+Sie müssen die gemessenen Werte anschließend nicht manuell eingeben.
 
-Wenn eine Messung erfolgreich ist, werden die Werte **automatisch in der Datenbank der Uhr gespeichert**. Du musst nichts Weiteres tun.
+## Wenn eine Messung nicht erfolgreich ist
 
----
+Kann eine Messung nicht erfolgreich abgeschlossen werden, zeigt ClinicalWear einen entsprechenden Hinweis an.
 
-## Wenn eine Messung nicht möglich ist
+Lesen Sie die angezeigte Meldung und führen Sie die dort empfohlene Handlung aus.
 
-### Fehlerhafte Messung
+Je nach Ursache kann es beispielsweise sinnvoll sein:
 
-Falls die Messung **fehlschlägt**, siehst du eine **Fehlermeldung (Toast-Nachricht)** mit einer erklärenden Meldung.
+* die Position der Uhr zu überprüfen,
+* das Handgelenk während der Messung ruhiger zu halten oder
+* die Messung erneut zu starten.
 
-### Häufige Fehlermeldungen und deren Ursachen
+Erfinden Sie keine eigene Fehlerursache, wenn die angezeigte Meldung eine andere Ursache nennt.
 
-| Fehlermeldung | Ursache | Was tun? |
-|---|---|---|
-| **Das Gerät wurde während der Messung bewegt. Bitte halte das Gerät ruhig.** | Du hast dein Handgelenk während der Messung bewegt | Halte die Uhr beim nächsten Versuch ganz ruhig |
-| **Die Signalqualität ist zu niedrig. Bitte positioniere das Gerät neu.** | Die Uhr sitzt nicht richtig am Handgelenk oder der Sensor hat keinen guten Kontakt | Passe die Position der Uhr an und versuche es erneut |
-| **Die Messung hat zu lange gedauert. Bitte versuche es erneut.** | Die Messung konnte nicht innerhalb von 30 Sekunden abgeschlossen werden | Warte einige Sekunden und starte eine neue Messung |
-| **Dieser Sensor wird auf deinem Gerät nicht unterstützt.** | Deine Uhr hat keinen Sensor für diese Messung | Kontaktiere IMI, wenn diese Nachricht unerwartet erscheint |
-| **Eine erforderliche Berechtigung fehlt. Bitte überprüfe die App-Berechtigungen.** | Der App wurden nicht alle notwendigen Berechtigungen erteilt | Überprüfe die App-Berechtigungen in den Uhr-Einstellungen |
-| **Es ist keine Internetverbindung verfügbar.** | Die Uhr ist nicht mit dem Internet verbunden (nur für Synchronisierung relevant) | Stelle sicher, dass deine Uhr mit WLAN oder Bluetooth verbunden ist |
+Wenn die Messung wiederholt nicht durchgeführt werden kann, beachten Sie die Hinweise unter [[14 - Meldungen und Problemlösung|14-Meldungen-und-Problemloesung]]
 
-### Was muss ich bei Fehlern tun?
 
-1. Lies die Fehlermeldung sorgfältig durch
-2. Behebe das Problem, das in der Meldung genannt wird (z.B. Uhr ruhig halten)
-3. Versuche die Messung erneut
-4. Wenn der Fehler wiederholt auftritt, kontaktiere IMI
+## Datenübertragung
 
-**Offener Punkt für Review:** Gibt es eine maximale Anzahl von Messungsversuchen pro Tag oder pro Stunde?
+Eine weitere Ansicht informiert über die Übertragung der auf der Uhr erfassten Daten.
 
----
+Dort können Informationen zum aktuellen beziehungsweise nächsten vorgesehenen Übertragungsvorgang angezeigt werden.
 
-## Zusätzliche Informationen
+Diese Ansicht dient in erster Linie zur Kontrolle. Im normalen Betrieb ist keine manuelle Übertragung jedes einzelnen Messwerts erforderlich.
 
-### Berechtigungen
+<img width="821" height="823" alt="Screenshot 2026-09-01 at 16 41 53" src="https://github.com/user-attachments/assets/8be3f5b5-8934-43af-b20c-53a14264c3c7" />
 
-Die App benötigt die folgenden Berechtigungen, um Messungen durchzuführen:
-- Zugriff auf Sensoren am Handgelenk (Sauerstoff, Temperatur)
-- Internetzugang (für Datenübertragung)
-- Standort (für klinische Kontextinformationen)
 
-### Datenschutz
+Wenn die Datenübertragung nicht erfolgreich ist, bedeutet dies nicht automatisch, dass die erfassten Daten verloren gegangen sind. Beachten Sie zunächst die angezeigten Hinweise und die Seite [Meldungen und Problemlösung auf der Uhr](14-Meldungen-und-Problemloesung.md).
 
-Alle gemessenen Daten werden verschlüsselt auf der Uhr gespeichert. Nur während der Synchronisierung werden sie an einen Server übertragen.
+## Patientendaten von der Uhr löschen
+
+Die ClinicalWear-App enthält eine gesonderte Funktion zum Löschen lokal gespeicherter Patientendaten von der Uhr.
+
+Da dabei Daten auf der Uhr entfernt werden, ist die Funktion gegen versehentliches Auslösen geschützt.
+
+Verwenden Sie diese Funktion nur, wenn der vorgesehene Arbeitsablauf dies verlangt.
+
+<img width="821" height="819" alt="Screenshot 2026-09-01 at 16 42 39" src="https://github.com/user-attachments/assets/10f2d7fc-3718-4ba1-b74e-ee01245b5e0f" />
+
+Nach erfolgreicher Durchführung zeigt ClinicalWear eine entsprechende Rückmeldung an. **Der Erfassungszeitraum wird dabei automatisch beendet!**
+
+## Die wichtigsten Ansichten auf einen Blick
+
+| Ansicht                        | Wofür wird sie verwendet?                                         |
+| ------------------------------ | ----------------------------------------------------------------- |
+| **Patientendaten**             | Verwaltung der lokal auf der Uhr vorhandenen Patientendaten       |
+| **Aktivität und Herzfrequenz** | Kontrolle der erfassten Aktivitäts- und Herzfrequenzinformationen |
+| **SpO₂ / Temperatur**          | Durchführung der vorgesehenen manuellen Messungen                 |
+| **Datenübertragung**           | Kontrolle des aktuellen Übertragungsstatus                        |
+
+Für die normale Bedienung sind insbesondere die **Messansicht** sowie die **Aktivitäts- und Herzfrequenzansicht** relevant.
