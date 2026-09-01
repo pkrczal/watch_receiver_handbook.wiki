@@ -6,12 +6,11 @@ Diese Seite erklärt, welche Informationen dort angezeigt werden und wie Sie die
 
 ## Navigation innerhalb der App
 
-### WatchFace
-
 Nach erfolgreicher Aktivierung eines Erfassungszeitraums stehen in der aktuellen ClinicalWear-App mehrere Ansichten zur Verfügung.
 
+### WatchFace
 
-**Auf dem WatchFace wird der Norname (VN) und Nachname (NN) des Patienten angezeigt:** (dies kann mehrere Minuten dauern)
+Auf dem WatchFace wird der Norname (VN) und Nachname (NN) des Patienten angezeigt: (**dies kann mehrere Minuten dauern**)
 
 
 <img width="600" height="850" alt="IMG_5616" src="https://github.com/user-attachments/assets/803a785c-be05-4f23-8953-a782870ab3b4" />
