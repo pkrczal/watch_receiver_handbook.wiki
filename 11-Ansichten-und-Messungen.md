@@ -140,7 +140,7 @@ Diese Ansicht dient in erster Linie zur Kontrolle. Im normalen Betrieb ist keine
 <img width="821" height="823" alt="Screenshot 2026-09-01 at 16 41 53" src="https://github.com/user-attachments/assets/8be3f5b5-8934-43af-b20c-53a14264c3c7" />
 
 
-Wenn die Datenübertragung nicht erfolgreich ist, bedeutet dies nicht automatisch, dass die erfassten Daten verloren gegangen sind. Beachten Sie zunächst die angezeigten Hinweise und die Seite [Meldungen und Problemlösung auf der Uhr](14-Meldungen-und-Problemloesung.md).
+Wenn die Datenübertragung nicht erfolgreich ist, bedeutet dies nicht automatisch, dass die erfassten Daten verloren gegangen sind. Beachten Sie zunächst die angezeigten Hinweise und die Seite [[14 - Meldungen und Problemlösung|14-Meldungen-und-Problemloesung]]
 
 ## Patientendaten von der Uhr löschen
 
