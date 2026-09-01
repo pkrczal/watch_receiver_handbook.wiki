@@ -30,7 +30,7 @@ Weitere Informationen:
 
 Im watchReceiver werden Patienten und Erfassungszeiträume verwaltet. Hier kann außerdem kontrolliert werden, welcher Status aktuell vorliegt und ob Daten eingegangen sind.
 
-<img width="2000" height="700" alt="Screenshot 2026-09-01 at 14 58 47" src="https://github.com/user-attachments/assets/cb9f9f99-5f72-4fa1-9dd9-a5153ed0ceec" />
+<img width="850" height="500" alt="Screenshot 2026-09-01 at 14 58 47" src="https://github.com/user-attachments/assets/cb9f9f99-5f72-4fa1-9dd9-a5153ed0ceec" />
 
 
 ## Typischer Ablauf
