@@ -1,169 +1,77 @@
 # Schnell zur ClinicalWear-App
 
-Diese Seite erklärt, wie du die ClinicalWear-App schnell auf deiner Wear-OS-Uhr öffnen kannst. Es gibt zwei Wege – einen bequemen und einen alternativen.
+Diese Seite erklärt zwei einfache Wege, um die ClinicalWear-App auf der Wear-OS-Uhr zu öffnen.
 
----
+Der schnellste Weg führt über die ClinicalWear-Anzeige auf dem Zifferblatt. Falls diese nicht vorhanden ist, können Sie ClinicalWear jederzeit über die App-Liste der Uhr öffnen.
 
 ## Empfohlener Weg: ClinicalWear auf dem Zifferblatt antippen
 
-Wenn du ein Standard-Zifferblatt mit ClinicalWear-Anzeigen verwendest, kannst du die App am schnellsten über das Zifferblatt öffnen.
+Wenn auf dem verwendeten Zifferblatt eine **ClinicalWear-Anzeige** eingerichtet ist, können Sie die App direkt von dort öffnen.
 
-### Welche ClinicalWear-Anzeige sehe ich auf dem Zifferblatt?
+Eine solche Anzeige wird unter Wear OS technisch als **Komplikation** bezeichnet. Für die normale Bedienung reicht es jedoch, sie als ClinicalWear-Anzeige zu verstehen.
 
-Auf deinem Zifferblatt siehst du eine oder mehrere ClinicalWear-Anzeigen (Komplikationen). Diese zeigen dir live Informationen an:
+### ClinicalWear öffnen
 
-**Beispiele von ClinicalWear-Anzeigen:**
+1. Wechseln Sie zum Zifferblatt der Uhr (wenn nicht schon dort).
 
-- **Patientennamen:** Der Vorname oder Nachname des aktuell aktiven Patienten (z.B. "Max" oder "Müller")
-- **Debug-Informationen:** Die Anzahl der Datenpunkte auf der Uhr (z.B. "42 DP")
-- **Uhrname:** Der Name deiner Uhr
+<img width="500" height="800" alt="IMG_5614" src="https://github.com/user-attachments/assets/94637d1d-0251-41a9-846a-624692bf2383" />
 
-Diese Anzeigen werden regelmäßig aktualisiert und zeigen dir wichtige Informationen auf einen Blick.
 
-🖼️ **Bildplatzhalter:** Foto oder Screenshot des Zifferblatts mit sichtbarer ClinicalWear-Anzeige (z.B. Patientennamen wie "Max"). Die Stelle, die der Benutzer antippen soll, sollte deutlich mit einem Kreis oder Pfeil markiert sein.
+2. Suchen Sie die ClinicalWear-Anzeige.
 
-### Wie öffne ich die App durch Antippen?
+<img width="500" height="800" alt="IMG_5614 copy" src="https://github.com/user-attachments/assets/1eda326e-7d07-470e-9200-dcefd3e84560" />
 
-1. Schaue auf dein Zifferblatt
-2. Tippe auf die **ClinicalWear-Anzeige** an (z.B. auf den Namen des Patienten oder die Datenpunkte-Anzeige)
-3. Die ClinicalWear-App öffnet sich sofort
+3. Tippen Sie einmal darauf.
+4. Die ClinicalWear-App wird geöffnet.
 
-### Auf welcher Ansicht lande ich?
+## Welche Ansicht wird geöffnet?
 
-**Wenn du bereits angemeldet bist:**
+Wenn auf der Uhr bereits ein aktiver Erfassungszeitraum eingerichtet ist, soll ClinicalWear nach dem Antippen möglichst direkt zu der Ansicht führen, über die Sauerstoff- und Temperaturmessungen gestartet werden können.
 
-Die App öffnet sich auf der **Messungsseite** – der Seite für Sauerstoff- und Temperaturmessungen. Du siehst:
-- Den Namen des aktuellen Patienten
-- Den großen Button **„SpO2 / Temp - Messen"**
+Dort befindet sich die Schaltfläche:
 
-Du kannst sofort eine Messung durchführen!
+**„Aktive Messung“**
 
-🖼️ **Bildplatzhalter:** Screenshot der Messansicht nach dem Antippen der Komplikation. Der Button „SpO2 / Temp - Messen" sollte deutlich sichtbar sein.
+<img width="818" height="822" alt="Screenshot 2026-09-01 at 15 51 31" src="https://github.com/user-attachments/assets/b611893c-7b86-4850-814b-e87fa07aa898" />
 
-**Wenn du noch nicht angemeldet bist:**
+Wenn aktuell kein Erfassungszeitraum auf der Uhr aktiviert ist, kann stattdessen zunächst die gesperrte Ausgangsansicht mit der Schaltfläche **„Anmelden“** erscheinen.
 
-Die App öffnet sich zunächst auf der **Anmeldungsseite**. Du siehst einen Button **„Anmelden"**. Nach der Anmeldung gelangst du zur Messungsseite.
 
-### Warum ist dies der empfohlene Weg?
+<img width="813" height="830" alt="Screenshot 2026-09-01 at 16 16 51" src="https://github.com/user-attachments/assets/dc3a51ea-9eed-4d1b-b859-22605ff8dcd7" />
 
-- ✅ **Sehr schnell:** Nur ein Tippen auf das Zifferblatt
-- ✅ **Direkt zu den Messungen:** Du landest sofort auf der Messungsseite
-- ✅ **Informativ:** Die Anzeige zeigt dir schon Informationen, ohne die App zu öffnen
 
----
+Weitere Informationen dazu finden Sie unter [[10 - Startseite und gesperrter Zustand|10-Startseite-und-gesperrter-Zustand]]
 
 ## Alternative: App über die App-Liste öffnen
 
-Falls die ClinicalWear-Anzeige nicht auf deinem Zifferblatt sichtbar ist, kannst du die App über die Standard-App-Liste öffnen.
+Falls sich die ClinicalWear-Anzeige über die Komplikation nicht öffnen lässt, können Sie die Anwendung über die App-Liste der Uhr öffnen.
 
-### Schritt-für-Schritt-Anleitung
+### Schritt 1: App-Liste öffnen
 
-**Schritt 1: Öffne die App-Liste**
+Wischen Sie vom Zifferblatt **nach oben**, um die Liste der installierten Apps zu öffnen.
 
-Fahre auf dem Zifferblatt nach **oben**, um die App-Liste zu öffnen. (Nicht nach unten oder zur Seite – nach oben!)
+<img width="600" height="800" alt="IMG_5615" src="https://github.com/user-attachments/assets/6e17e9e3-63c6-4648-926e-5b274cd311a0" />
 
-🖼️ **Bildplatzhalter:** Screenshot der Wear-OS-App-Liste nach dem Hochwischen. Mehrere App-Symbole sollten sichtbar sein.
+### Schritt 2: ClinicalWear suchen
 
-**Schritt 2: Suche das ClinicalWear-Symbol**
+Suchen Sie in der App-Liste nach ClinicalWear beziehungsweise dem zugehörigen blauen **CW-Symbol**.
 
-Blättere durch die App-Liste, bis du das **blaue Symbol mit „CW"** findest.
+<img width="600" height="800" alt="IMG_5615" src="https://github.com/user-attachments/assets/2e9a9612-875d-42bc-88ac-f1725228bce2" />
 
-Das Symbol sieht so aus:
+### Schritt 3: App öffnen
 
-- **Farbe:** Blau (#1D4ED8)
-- **Text:** „CW" (Abkürzung für „ClinicalWear")
-- **Hintergrund:** Blau
-- **Vordergrund:** Weiße Buchstaben
+Tippen Sie auf das ClinicalWear-Symbol.
 
-🖼️ **Bildplatzhalter:** Screenshot der App-Liste mit deutlich markiertem blauem CW-Symbol. Das Symbol sollte mit einem Pfeil oder Kasten hervorgehoben sein.
+ClinicalWear wird anschließend geöffnet.
 
-**Schritt 3: Tippe auf das CW-Symbol**
+Wenn bereits ein aktiver Erfassungszeitraum vorhanden ist, stehen die zugehörigen Ansichten zur Verfügung. Andernfalls sehen Sie zunächst die gesperrte Ausgangsansicht.
 
-Tippe auf das blaue **CW-Symbol**, um die ClinicalWear-App zu öffnen.
+## Welchen Weg sollte ich verwenden?
 
-### Welche Ansicht sehe ich dann?
+| Situation                                              | Empfohlener Weg                             |
+| ------------------------------------------------------ | ------------------------------------------- |
+| ClinicalWear-Anzeige ist auf dem Zifferblatt sichtbar  | Anzeige antippen                            |
+| ClinicalWear-Anzeige ist nicht sichtbar                | App-Liste öffnen und ClinicalWear auswählen |
+| ClinicalWear ist auch in der App-Liste nicht vorhanden | Unterstützung kontaktieren                  |
 
-Genau wie beim ersten Weg:
-
-- **Bei Anmeldung:** Du siehst die Messungsseite mit dem Button „SpO2 / Temp - Messen"
-- **Ohne Anmeldung:** Du siehst die Anmeldungsseite mit dem Button „Anmelden"
-
----
-
-## Wenn ClinicalWear nicht auf dem Zifferblatt angezeigt wird
-
-Falls du die ClinicalWear-Anzeige(n) auf deinem Zifferblatt nicht siehst, könnte das verschiedene Gründe haben:
-
-### Mögliche Ursachen:
-
-1. **Das Zifferblatt unterstützt keine Komplikationen**
-   - Manche Watch Faces zeigen keine zusätzlichen Informationen an
-   - Versuche, das Zifferblatt zu wechseln
-
-2. **ClinicalWear ist noch nicht aktiviert**
-   - Die Anzeige wird nur angezeigt, wenn die App aktiv ist
-   - Öffne die App über die App-Liste und melde dich an
-
-3. **Das Zifferblatt wurde neu konfiguriert**
-   - Die ClinicalWear-Anzeige ist möglicherweise deaktiviert worden
-   - Öffne die Einstellungen deines Zifferblatts und aktiviere die ClinicalWear-Komplikationen
-
-### Was du tun kannst:
-
-- Nutze den **alternativen Weg über die App-Liste** (siehe oben)
-- Prüfe die Zifferblatt-Einstellungen
-- Wenn das Problem weiterhin besteht, kontaktiere den technischen Support
-
-**Offener Punkt für Review:** Wie können Benutzer die Komplikationen in den Zifferblatt-Einstellungen aktivieren?
-
----
-
-## Wenn das App-Symbol nicht gefunden wird
-
-Falls du das blaue **CW-Symbol** in der App-Liste nicht finden kannst:
-
-### Mögliche Ursachen:
-
-1. **Die App ist nicht installiert**
-   - Die ClinicalWear-App muss auf der Uhr installiert sein
-   - Prüfe, ob die App über Google Play oder deine Verwaltungsplattform installiert wurde
-
-2. **Du hast zu weit gescrollt**
-   - Die App-Liste zeigt nur die installierten Apps
-   - Scrolle langsam durch und achte auf das blaue Symbol
-
-3. **Das Symbol ist versteckt**
-   - Manche Wear-OS-Versionen gruppieren Apps
-   - Suche nach dem Symbol oder dem Namen „Clinical Wear"
-
-### Was du tun kannst:
-
-- **Scrolle in der App-Liste nach oben und unten**
-- **Suche nach dem Namen:** Versuche, nach „Clinical" oder „Wear" zu suchen, falls deine Uhr eine Suchfunktion hat
-- **Prüfe die Installation:** Gehe zu den Einstellungen und überprüfe, ob ClinicalWear installiert ist
-- **Kontaktiere den Support:** Wenn die App nicht installiert ist, kontaktiere IMI oder den technischen Support
-
----
-
-## Zusammenfassung
-
-| Weg | Schritte | Geschwindigkeit | Beste Situation |
-|---|---|---|---|
-| **Über Zifferblatt** | Tippe auf die ClinicalWear-Anzeige | ⚡ Sehr schnell | App-Anzeige ist auf dem Zifferblatt sichtbar |
-| **Über App-Liste** | Wische nach oben → Suche blaues CW-Symbol → Tippe | ⏱️ Schnell | Fallback-Methode oder App-Anzeige nicht sichtbar |
-
----
-
-## Häufig gestellte Fragen
-
-**F: Ich sehe mehrere Anzeigen auf meinem Zifferblatt. Welche ist die richtige?**
-
-A: Alle ClinicalWear-Anzeigen öffnen die gleiche App auf der Messungsseite. Du kannst jede beliebige antippen.
-
-**F: Kann ich die App auch anders öffnen?**
-
-A: Ja, über die App-Liste (siehe oben). 
-
-**F: Was passiert, wenn ich mehrmals auf die Anzeige tippe?**
-
-A: Die App wird erneut geöffnet oder in den Vordergrund gebracht. Dies ist ungefährlich.
+**Merke:** Wenn die ClinicalWear-Anzeige auf dem Zifferblatt eingerichtet ist, ist sie der schnellste Weg zurück zur Anwendung.
