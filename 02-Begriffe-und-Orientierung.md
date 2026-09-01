@@ -1,126 +1,195 @@
 # Begriffe und Orientierung
 
-ClinicalWear / Watch Receiver verwendet einige feste Begriffe. Diese Seite erklärt sie kurz aus Anwendersicht. Sie hilft beim Verstehen der Oberfläche. Die genauen Arbeitsschritte werden auf anderen Wiki-Seiten beschrieben.
+ClinicalWear und watchReceiver verwenden einige feste Begriffe. Diese Seite erklärt die wichtigsten davon kurz aus Anwendersicht.
+
+Die genauen Arbeitsschritte und Aktionen werden auf den jeweiligen Wiki-Seiten beschrieben.
 
 ## Patient
 
 Ein **Patient** ist die Person, für die Daten erfasst werden.
 
-Im System sehen Sie zu einem Patienten zum Beispiel Name, Geburtsdatum, **Fallnummer** und **Patienten-ID**. Ein Patient kann mehrere Erfassungszeiträume haben, aber nicht beliebig viele gleichzeitig laufende.
+Im watchReceiver können zu einem Patienten beispielsweise Name, Geburtsdatum, **Fallnummer** und **Patienten-ID** angezeigt werden. Zu einem Patienten können mehrere Erfassungszeiträume gehören.
 
-**Wichtig:** Ein Patient ist die Person. Ein Erfassungszeitraum ist nur ein zeitlich begrenzter Abschnitt für diese Person.
+**Wichtig:**
+
+* **Patient** = die Person
+* **Erfassungszeitraum** = ein zeitlich begrenzter Abschnitt, in dem Daten für diese Person erfasst werden
 
 ## Fallnummer
 
-Die **Fallnummer** ist ein Kennzeichen, mit dem ein Patient im klinischen Umfeld gefunden oder zugeordnet wird.
+Die **Fallnummer** ist eine Kennung, über die ein Patient im klinischen Umfeld zugeordnet werden kann (aus dem IS-H / Patientenetikett).
 
-In ClinicalWear wird ein Patient über die Fallnummer registriert oder geöffnet. Die Fallnummer ist also **nicht** der Patient selbst, sondern ein Identifikationsmerkmal zu diesem Patienten.
+Im watchReceiver wird die Fallnummer insbesondere verwendet, um einen Patienten beziehungsweise den zugehörigen Fall aufzurufen.
 
-**Wichtig:**  
-Patient = die Person  
-Fallnummer = eine Kennung zu dieser Person
+**Wichtig:**
+
+* **Patient** = die Person
+* **Fallnummer** = Kennung eines klinischen Falls
 
 ## Patienten-ID
 
 Die **Patienten-ID** ist eine weitere Kennung des Patienten.
 
-Im Frontend sind sowohl **Fallnummer** als auch **Patienten-ID** sichtbar. Beide dienen zur Zuordnung, sind aber nicht dasselbe.
+Im watchReceiver können sowohl **Fallnummer** als auch **Patienten-ID** angezeigt werden. Beide dienen der Zuordnung, haben jedoch unterschiedliche Bedeutungen.
 
-**Wichtig:** Verwechseln Sie die Patienten-ID nicht mit der Fallnummer. Welche Kennung Sie verwenden, hängt von der jeweiligen Oberfläche oder Arbeitsanweisung ab.
+Welche Kennung für einen bestimmten Arbeitsschritt benötigt wird, erkennen Sie an der jeweiligen Eingabemaske.
 
 ## Erfassungszeitraum
 
-Ein **Erfassungszeitraum** ist der Zeitraum, in dem für einen Patienten Daten mit einer ClinicalWear-Uhr erfasst werden sollen.
+Ein **Erfassungszeitraum** legt fest, in welchem Zeitraum für einen Patienten Daten mit einer ClinicalWear-Uhr erfasst werden sollen.
 
 Zu einem Erfassungszeitraum gehören unter anderem:
-- ein Patient
-- eine Startzeit
-- eine Endzeit
-- eine zugeordnete Uhr
-- ein Status
 
-Ein Patient kann mehrere Erfassungszeiträume haben, zum Beispiel nacheinander. Der Erfassungszeitraum ist also **nicht** der Patient, sondern ein Abschnitt innerhalb der Betreuung.
+* ein Patient,
+* ein Beginn,
+* ein Ende,
+* eine zugeordnete ClinicalWear-Uhr und
+* ein aktueller Status.
 
-**Wichtig:**  
-Patient = wer erfasst wird  
-Erfassungszeitraum = wann Daten für diesen Patienten erfasst werden
+Ein Patient kann im Laufe der Zeit mehrere Erfassungszeiträume haben, aber niemals **mehrere gleichzeitig!**
 
-## ClinicalWear-Uhr
+**Wichtig:**
 
-Die **ClinicalWear-Uhr** ist das Datenerfassungsgerät des Patienten.
+* **Patient** = für wen Daten erfasst werden
+* **Erfassungszeitraum** = wann die Datenerfassung stattfindet
 
-Im Frontend erscheint sie als **Datenerfassungsgerät**. Über diese Uhr werden Messdaten gesammelt. Ein Erfassungszeitraum wird einer Uhr zugeordnet.
+Weitere Informationen finden Sie unter [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]]
 
-## aktiv
+## ClinicalWear-Uhr / Datenerfassungsgerät
 
-**Aktiv** bedeutet aus Anwendersicht: Der Patient oder der Erfassungszeitraum ist derzeit in Benutzung.
+Die **ClinicalWear-Uhr** ist das Gerät (GalaxyWatch), das einem Erfassungszeitraum zugeordnet wird und für die Datenerfassung verwendet wird.
 
-Bei einem **aktiven Erfassungszeitraum** läuft die Erfassung noch oder der Zeitraum gilt noch als offen. Für aktive Erfassungszeiträume sind bestimmte Aktionen möglich, zum Beispiel Verlängern oder EDC-Upload.
+Im watchReceiver kann dafür auch die Bezeichnung **Datenerfassungsgerät** verwendet werden.
 
-Bei einem **aktiven Patientenstatus** bedeutet der Status, dass der Patient nicht gesperrt ist.
+Vor dem Anlegen eines Erfassungszeitraums sollte geprüft werden, dass das richtige Gerät ausgewählt wurde (**Geräte weisen ihren Namen auf dem Display aus**).
 
-## gesperrt
+## Aktiv
 
-**Gesperrt** bedeutet: Etwas ist im Watch Receiver nicht mehr frei weiterbearbeitbar.
+Der Begriff **aktiv** kann an verschiedenen Stellen im watchReceiver auftreten. Seine genaue Bedeutung hängt davon ab, worauf sich der Status bezieht.
 
-Bei einem **gesperrten Erfassungszeitraum** ist wichtig: Das ist eine **lokale** Sperre im Watch Receiver.
+### Aktiver Erfassungszeitraum
 
-## deaktiviert
+Ein aktiver Erfassungszeitraum befindet sich in der laufenden Erfassungsphase. Während dieses Zustands können weiterhin dafür vorgesehene Datenerfassungs- und Verwaltungsaktionen möglich sein.
 
-**Deaktiviert** bedeutet im Frontend je nach Kontext etwas anderes:
+### Aktiver Patient
 
-Bei einem **Datenerfassungsgerät** bedeutet es, dass die Uhr für die Nutzung nicht aktiv bereitsteht.
+Bei einem Patienten beschreibt der Status, ob dieser im watchReceiver aktuell für die normale Verwendung zur Verfügung steht.
 
-Bei einem **Erfassungszeitraum** erscheint **„Remote deaktivieren“**. Das bedeutet: Die Erfassung wird im **entfernten System** beendet. Diese Aktion ist laut Oberfläche nicht umkehrbar.
+Welche Aktionen bei einem bestimmten Status möglich sind, wird unter [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]] genauer erklärt.
 
-**Wichtig:**  
-**Lokal sperren** ist nicht dasselbe wie **remote deaktivieren**.  
-- **Lokal sperren** betrifft den Zustand im Watch Receiver für Erfassungszeiträume, welche noch nicht an den Remote übertragen wurden.  
-- **Remote deaktivieren** betrifft den Zustand im entfernten System und beendet dort die weitere Erfassung (diese Aktion ist nicht umkehrbar).
+## Gesperrt
 
-## lokal
+**Gesperrt** bedeutet bei einem Erfassungszeitraum, dass dieser nicht mehr wie ein normal aktiver Erfassungszeitraum weiterbearbeitet werden kann.
 
-**Lokal** bedeutet: im Watch Receiver selbst.
+Wichtig ist die Unterscheidung zwischen dem **Status „Gesperrt“** und der Aktion **„Lokal sperren“**.
 
-Wenn in der Oberfläche von **lokal löschen** oder **lokal sperren** die Rede ist, betrifft das den Zustand, den der Watch Receiver zu diesem Erfassungszeitraum führt.
+Ein gesperrter Status bedeutet nicht automatisch, dass zuvor ausschließlich die Aktion „Lokal sperren“ ausgeführt wurde. Auch andere Abschlussabläufe können dazu führen, dass ein Erfassungszeitraum anschließend als gesperrt angezeigt wird.
 
-Ein lokal als gelöscht markierter Erfassungszeitraum verschwindet aus der normalen Liste, bleibt laut Oberfläche aber in der lokalen Datenbank erhalten.
+Die Unterschiede zwischen den einzelnen Abschlussaktionen werden unter [[28 - Deaktivieren, Sperren und Löschen|28-Deaktivieren-Sperren-und-Loeschen]] erläutert.
+
+## Deaktiviert
+
+**Deaktiviert** kann abhängig vom Zusammenhang unterschiedliche Bedeutungen haben.
+
+### Datenerfassungsgerät
+
+Bei einem Datenerfassungsgerät bedeutet ein deaktivierter Zustand, dass das Gerät aktuell nicht für eine neue Zuordnung zur Verfügung steht.
+
+### Erfassungszeitraum
+
+Bei einem Erfassungszeitraum gibt es die Aktion **„Remote deaktivieren“**.
+
+Damit wird die Deaktivierung des Erfassungszeitraums im angebundenen Remote-System angestoßen. Dies ist eine andere Aktion als das lokale Sperren eines Erfassungszeitraums.
+
+**Wichtig:**
+
+**Lokal sperren** und **Remote deaktivieren** sind nicht dasselbe.
+
+Die genauen Voraussetzungen, Auswirkungen und möglichen Folgeschritte werden unter [[28 - Deaktivieren, Sperren und Löschen|28-Deaktivieren-Sperren-und-Loeschen]] beschrieben.
+
+## Lokal
+
+**Lokal** bedeutet in diesem Handbuch: im watchReceiver selbst.
+
+Beispiele sind:
+
+* **Lokal sperren**
+* **Lokal löschen**
+
+Eine lokale Aktion betrifft zunächst den Zustand, den der watchReceiver für den Erfassungszeitraum verwaltet.
+
+Sie bedeutet nicht automatisch, dass dieselbe Aktion auch im angebundenen Remote-System durchgeführt wurde.
+
+Das ist insbesondere bei **lokalem Löschen** und **Remote-Deaktivierung** wichtig.
+
+Lokale Aktionen sind **nur dann verfügbar** wenn:
+
+1. Der Erfassungszeitraum nicht auf das Remote-System übertragen wurde
+2. Der Erfassungszeitraum abgelaufen ist / auf dem Remote-System explizit vor Ablauf deaktiviert wurde
 
 ## Remote-System
 
-**Remote** bedeutet: ein entferntes, angebundenes System außerhalb des Watch Receivers.
+**Remote** bezeichnet ein angebundenes System außerhalb des watchReceivers, mit dem Informationen ausgetauscht werden.
 
-Im Frontend tauchen zum Beispiel diese Begriffe auf:
-- **Auf Remote übertragen**
-- **Remote deaktivieren**
-- **Remote laden**
-- **Remote-Daten laden**
-- **Remote-Status**
+Im watchReceiver können beispielsweise folgende Bezeichnungen auftreten:
+
+* **Auf Remote übertragen**
+* **Remote deaktivieren**
+* **Remote laden**
+* **Remote-Daten laden**
+* **Remote-Status**
+
+Eine lokale Aktion im watchReceiver und eine Aktion im Remote-System sind nicht automatisch dasselbe.
+
+## Remote-Status
+
+Der **Remote-Status** beschreibt den zuletzt im angebundenen Remote-System beobachteten Zustand eines Erfassungszeitraums.
+
+Dieser Status ist vom lokalen Status des Erfassungszeitraums zu unterscheiden.
+
+Das bedeutet beispielsweise:
+
+* Der **lokale Status** beschreibt den Zustand im watchReceiver.
+* Der **Remote-Status** beschreibt den zuletzt bekannten Zustand im angebundenen Remote-System.
+
+Diese Unterscheidung ist wichtig, wenn Informationen zwischen mehreren Systemen abgeglichen werden.
 
 ## Datenaktualität
 
-Die **Datenaktualität** beschreibt, ob angezeigte Informationen noch aktuell sind.
+Die **Datenaktualität** beschreibt, wie aktuell bestimmte im watchReceiver angezeigte Informationen sind.
 
-Beim Patienten zeigt das Frontend **PMS-Aktualität**, **Letzte PMS-Aktualisierung** und **PMS gültig bis**. Aus Anwendersicht heißt das: Sie sehen, ob die im Watch Receiver angezeigten Patientendaten noch aktuell sind oder ob eine Aktualisierung erforderlich ist.
+Bei Patientendaten können beispielsweise Angaben wie folgende angezeigt werden:
 
-Bei der Verbindung zum entfernten System zeigt die Oberfläche außerdem einen Status wie **URZ-Status: online**, **nicht erreichbar** oder **unbekannt**. Auch das hilft einzuschätzen, wie verlässlich der aktuelle Informationsstand ist.
+* **PMS-Aktualität**
+* **Letzte PMS-Aktualisierung**
+* **PMS gültig bis**
 
-## URZ
+An diesen Informationen können Sie erkennen, wann die Patientendaten zuletzt aktualisiert wurden beziehungsweise wie lange sie noch als aktuell gelten.
 
-**URZ** erscheint im Frontend in der Form **„URZ-Status“** mit Werten wie **online**, **nicht erreichbar** oder **unbekannt**.
+**Wichtig:** Die Datenaktualität ist nicht dasselbe wie die aktuelle Erreichbarkeit eines anderen Systems.
 
-Aus Anwendersicht bedeutet das: Die Anwendung zeigt damit an, ob die Verbindung zu einem wichtigen entfernten Dienst aktuell erreichbar ist.
+Ein System kann beispielsweise erreichbar sein, obwohl bestimmte angezeigte Informationen aus einer früheren Aktualisierung stammen.
 
-**Offener Punkt für Review:** Soll **URZ** in der Benutzerdokumentation ausgeschrieben oder fachlich genauer erklärt werden?
+Weitere Informationen finden Sie unter [[26 - URZ, DMZ und Datenaktualität|26-URZ-DMZ-und-Datenaktualitaet]]
+
+## URZ-Status
+
+Im watchReceiver wird ein **URZ-Status** angezeigt. Je nach aktuellem Zustand können dort beispielsweise Werte wie **online**, **nicht erreichbar** oder **unbekannt** erscheinen.
+
+Der URZ-Status gibt dem Benutzer einen Hinweis darauf, ob der zugehörige entfernte Dienst bei der letzten beziehungsweise aktuellen Prüfung erreichbar war.
+
+Ein Status wie **„nicht erreichbar“** bedeutet nicht automatisch, dass Daten verloren gegangen sind.
+
+Die Bedeutung der einzelnen Anzeigen und sinnvolle Schritte bei einer Störung werden auf der Seite [[26 - URZ, DMZ und Datenaktualität|26-URZ-DMZ-und-Datenaktualitaet]] genauer beschrieben.
 
 ## EDC
 
-**EDC** erscheint im Frontend in Aktionen wie **„Hochladen in EDC“** oder **„EDC-Upload“**.
+**EDC** bezeichnet ein weiteres Zielsystem für die erfassten Daten, welches diese dann in das IS-H hochläd
 
-Aus Anwendersicht bedeutet das: Erfasste Daten eines aktiven Erfassungszeitraums können in ein weiteres Zielsystem übertragen werden.
+## Gerätename
 
-## Remote-Benutzername
+Im watchReceiver wird die einem Erfassungszeitraum zugeordnete ClinicalWear-Uhr über einen Gerätenamen beziehungsweise eine Gerätebezeichnung dargestellt.
 
-Der **Remote-Benutzername** ist die Bezeichnung, unter der eine ClinicalWear-Uhr beziehungsweise ein Datenerfassungsgerät im entfernten System geführt wird.
+Diese Bezeichnung hilft dabei, die richtige Uhr einem Patienten beziehungsweise einem Erfassungszeitraum zuzuordnen.
 
-Für Anwender ist er vor allem ein Zuordnungsmerkmal, um das richtige Gerät zu erkennen.
+Technische Kennungen des Geräts sind für die normale Bedienung nicht relevant.
