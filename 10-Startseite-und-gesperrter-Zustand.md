@@ -2,114 +2,82 @@
 
 ## Was sehe ich nach dem Öffnen der App?
 
-Wenn du die Clinical Wear App zum ersten Mal öffnest oder nach einem Neustart, landest du auf der **Startseite im gesperrten Zustand**. Dies ist der Standardzustand der Anwendung.
+Wenn Sie die ClinicalWear-App öffnen und aktuell kein Erfassungszeitraum auf der Uhr aktiviert ist, wird die **gesperrte Ausgangsansicht** angezeigt.
 
-Die Anzeige zeigt:
+In dieser Ansicht sehen Sie insbesondere:
 
-- **App-Titel**: „WatchReceiver v1.0" (oben)
-- **Zustandsanzeige**: „Zustand: GESPERRT" (Mitte)
-- **Aktivierungsschaltfläche**: Ein Button mit der Beschriftung „Anmelden" (unten)
+* den Titel der Anwendung,
+* den aktuellen Zustand **„GESPERRT“** und
+* die Schaltfläche **„Anmelden“**.
 
-🖼️ **Bildplatzhalter**: Screenshot der Wear-OS-Anwendung direkt nach dem Öffnen im gesperrten Ausgangszustand. Zentral positioniert sind der Titel „WatchReceiver v1.0", die Zustandsanzeige „Zustand: GESPERRT" und der blaue Button „Anmelden". Alle Texte sind weiß auf dunklem Hintergrund.
+Über die Schaltfläche „Anmelden“ kann die Uhr prüfen, ob ein Erfassungszeitraum für sie bereitsteht.
 
-## Was bedeutet „gesperrt"?
+<img width="813" height="830" alt="Screenshot 2026-09-01 at 16 16 51" src="https://github.com/user-attachments/assets/62262a49-26dc-464a-be25-3e09be772158" />
 
-Der **gesperrte Zustand** ist der Ruhezustand der Anwendung. In diesem Modus:
+## Was bedeutet „gesperrt“?
 
-- **Keine aktive Datenerfassung**: Die Uhr erfasst keine Gesundheitsdaten (Herzfrequenz, Schritte, Temperatur, Sauerstoffsättigung).
-- **Keine Patientenzuordnung**: Es ist kein Patient aktiv. Die App wartet auf die Anmeldung eines Benutzers.
-- **Keine Synchronisierung**: Daten werden nicht automatisch mit dem Server synchronisiert.
-- **Minimale Ressourcennutzung**: Die App verbraucht minimal Batterie und Speicher.
+Der Zustand **„GESPERRT“** beschreibt einen Zustand innerhalb der ClinicalWear-App.
 
-Dies ist der sichere Ausgangszustand, bevor du die App zum Erfassen von Gesundheitsdaten verwendest.
+In diesem Zustand ist aktuell kein Erfassungszeitraum in der App zur normalen Verwendung geöffnet. Die Mess- und Arbeitsansichten eines aktiven Erfassungszeitraums stehen deshalb noch nicht zur Verfügung.
 
-## Was kann ich in diesem Zustand tun?
+### Wichtig: Nicht mit der Bildschirmsperre verwechseln
 
-In der gesperrten Ansicht stehen dir folgende Optionen zur Verfügung:
+Der Zustand **„GESPERRT“ in ClinicalWear** ist nicht dasselbe wie eine gesperrte Wear-OS-Uhr oder ein ausgeschaltetes Display.
 
-### 1. Anmelden (App aktivieren)
-Tippe auf den Button „Anmelden". Die App wird dann:
-- Eine Verbindung zum Server herstellen
-- Deinen Patienten laden und aktivieren
-- Die Datenerfassung starten
-- Dich zur **Arbeitsansicht** weiterleiten
+Wenn während eines aktiven Erfassungszeitraums lediglich das Display ausgeht oder die Uhr gesperrt wird, bedeutet dies nicht automatisch, dass der Erfassungszeitraum beendet wurde.
 
-### 2. Nur Anschauen
-Du kannst die gesperrte Ansicht einfach betrachten, ohne etwas zu tun. Die App bleibt gesperrt und inaktiv, bis du bewusst die Aktivierung auslöst.
+Das Verhalten beim Sperren und erneuten Entsperren der Uhr wird auf der Seite [[13 - Sperren, Entsperren und Hintergrundverhalten|13-Sperren-Entsperren-und-Hintergrundverhalten]] genauer beschrieben.
 
-## Was ist nicht möglich?
+## Wie starte ich die Verwendung der App?
 
-Diese Aktionen sind im gesperrten Zustand **bewusst deaktiviert**:
+Tippen Sie in der gesperrten Ausgangsansicht auf **„Anmelden“**.
 
-- **Keine Messung von Gesundheitsdaten**: Keine Herzfrequenz-, Temperatur- oder Sauerstoffmessungen
-- **Keine Datenbetrachtung**: Du kannst keine erfassten Daten anschauen (da keine vorhanden sind)
-- **Keine Einstellungen**: Die Einstellungsoptionen sind nicht sichtbar oder zugänglich
-- **Keine Daten-Synchronisierung**: Keine Verbindung zum Netzwerk für Datentransfer
+ClinicalWear versucht anschließend, die für diese Uhr benötigten Informationen abzurufen. **Wichtig:** Es muss eine Internetanbindung bestehen.
 
-Diese Einschränkungen schützen vor versehentlichen Aktivierungen und Datenschutzproblemen.
+Wenn ein passender aktiver Erfassungszeitraum verfügbar ist, wechselt die Anwendung in die für die Datenerfassung vorgesehenen Ansichten.
 
-## Wie geht es weiter?
+## Was kann ich nach erfolgreicher Anmeldung tun?
 
-### Übergang zum aktivierten Zustand
+Nach erfolgreicher Anmeldung stehen die Ansichten des aktiven Erfassungszeitraums zur Verfügung.
 
-Sobald du den Button „Anmelden" drückst, passiert folgende Sequenz:
+Dort können – abhängig vom aktuellen Stand der Anwendung – unter anderem:
 
-1. **Autorisierungsanfrage**: Die App stellt eine Verbindung zum Server her und lädt die Patienteninformationen
-2. **Datenerfassung startet**: Die Uhr aktiviert alle verfügbaren Sensoren
-   - Herzfrequenz-Überwachung (im Hintergrund)
-   - Schritteverfolger
-   - Weitere Vitaldaten
-3. **Ansicht wechselt**: Du siehst jetzt eine neue Bildschirmseite mit mehreren Reitern
+* Informationen zum aktiven Erfassungszeitraum angezeigt werden,
+* erfasste Werte eingesehen werden und
+* vorgesehene manuelle Messungen gestartet werden.
 
-### Die Arbeitsansicht (aktiviert)
+Zu den manuellen Messmöglichkeiten gehören insbesondere die vorgesehenen Messungen für Sauerstoffsättigung und Temperatur.
 
-Nach erfolgreichem „Anmelden" erhältst du Zugriff auf **4 verschiedene Bildschirme**, zwischen denen du wischend navigieren kannst:
+Die einzelnen Ansichten und ihre Bedienung werden ausführlich auf der Seite [[11 - Ansichten und Messungen|11-Ansichten-und-Messungen]]erklärt.
 
-#### Bildschirm 1: Patientendatenverwaltung
-- Ermöglicht das Löschen aller Patientendaten von der Uhr
-- Mit Sicherheitsbestätigung durch längeres Drücken
+## Wie komme ich wieder in den gesperrten Zustand?
 
-#### Bildschirm 2: Herzfrequenz- und Aktivitätsüberwachung
-- Zeigt deine aktuellen Schritte an
-- Displays aggregierte Herzfrequenzdaten
-- **Enthält einen „Sperren"-Button**: Damit kannst du jederzeit zur gesperrten Ansicht zurückkehren
+Während eines aktiven Erfassungszeitraums stellt ClinicalWear eine Möglichkeit zum **Sperren** der Anwendung bereit.
 
-#### Bildschirm 3: Schnellmessung
-- Zeigt den aktuell angemeldeten Patienten an
-- Button „SpO2 / Temp – Messen" für manuelle Messungen von Sauerstoffsättigung und Körpertemperatur
-- Während der Messung: Anzeige „Messung erfolgt…" mit animierter Punktliste
+Verwenden Sie diese Funktion nur für den dafür vorgesehenen Arbeitsablauf. Das Sperren innerhalb der ClinicalWear-App ist von der normalen Bildschirmsperre der Uhr zu unterscheiden.
 
-#### Bildschirm 4: Synchronisierungsplaner
-- Zeigt den aktuellen Synchronisationsstatus
-- Nächste geplante Synchronisierungszeit
-- Anzahl der Synchronisierungsversuche
-- Debug-Option zum Zurücksetzen des Synchronisierungsplans
+Welche Auswirkungen das Sperren auf einen laufenden Erfassungszeitraum hat, wird unter [[13 - Sperren, Entsperren und Hintergrundverhalten|13-Sperren-Entsperren-und-Hintergrundverhalten]] genauer beschrieben.
 
-### Navigation in der Arbeitsansicht
+## Wenn die Anmeldung nicht funktioniert
 
-- **Wischen**: Wische von rechts nach links oder links nach rechts, um zwischen den 4 Bildschirmen zu navigieren
-- **Navigationsmarkierungen**: Unten auf dem Bildschirm siehst du Punkte, die anzeigen, auf welchem Bildschirm du dich befindest
-- **Rückkehr zum gesperrten Zustand**: Gehe zu Bildschirm 2 und tippe den Button „Sperren"
+Kann ClinicalWear den benötigten Erfassungszeitraum nicht laden, bleibt die Anwendung im gesperrten Zustand oder zeigt einen entsprechenden Hinweis an.
 
-## Wenn die Anzeige anders aussieht
+Prüfen Sie in diesem Fall zunächst:
 
-### Fehler beim Anmelden
+1. **ob die richtige ClinicalWear-Uhr verwendet wird,**
+2. ob im watchReceiver ein passender Erfassungszeitraum für diese Uhr eingerichtet wurde und
+3. welche Meldung auf der Uhr angezeigt wird.
 
-Wenn das Anmelden fehlschlägt, siehst du möglicherweise eine **Fehlermeldung**:
+Versuchen Sie die Anmeldung anschließend erneut.
 
-- **Netzwerkfehler**: „Es ist keine Internetverbindung verfügbar"
-- **Serverfehler**: „Der Server ist nicht erreichbar!" oder „Ungültige Antwort vom Server"
-- **Authentifizierungsfehler**: Kontaktiere dein Support-Team (IMI)
+Wenn weiterhin eine Fehlermeldung erscheint, beachten Sie die Hinweise unter [[14 - Meldungen und Problemlösung|14-Meldungen-und-Problemloesung]]
 
-Nach einer Fehlermeldung bleibst du im **gesperrten Zustand**. Du kannst es erneut versuchen, indem du wieder „Anmelden" drückst.
+## Zusammenfassung
 
-### Unterschied zwischen gesperrt und aktiv
+| Zustand                                | Bedeutung                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **GESPERRT in ClinicalWear**           | Aktuell steht in der App kein Erfassungszeitraum zur normalen Verwendung bereit.                 |
+| **Aktiver Erfassungszeitraum**         | Die zugehörigen Ansichten und vorgesehenen Messfunktionen stehen zur Verfügung.                  |
+| **Display aus / Wear-OS-Uhr gesperrt** | Dies ist ein Zustand der Uhr und nicht automatisch das Ende eines laufenden Erfassungszeitraums. |
 
-| Eigenschaft | Gesperrt | Aktiv |
-|---|---|---|
-| **Angezeigter Zustand** | „GESPERRT" | Mehrere Bildschirme mit Daten |
-| **Schaltfläche** | „Anmelden" | „Sperren" (auf Bildschirm 2) |
-| **Sichtbare Daten** | Keine | Schritte, Herzfrequenz, Patient, Synchronisierungsstatus |
-| **Datenerfassung** | Inaktiv | Aktiv |
-| **Mögliche Aktionen** | Nur Aktivierung | Messung, Datenansicht, Sperrung |
-
+**Merke:** Der ClinicalWear-Zustand **„GESPERRT“** und die normale **Bildschirmsperre der Uhr** sind zwei unterschiedliche Dinge.
