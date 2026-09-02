@@ -6,10 +6,11 @@ Ein Status kann sich beispielsweise beziehen auf:
 
 1. den **Erfassungszeitraum**,
 2. die **automatische Datenabfrage**,
-3. einen **einzelnen empfangenen Datenpunkt** oder
-4. die **Erreichbarkeit eines angebundenen Systems**.
+3. einen **einzelnen empfangenen Datenpunkt**,
+4. die **Erreichbarkeit eines angebundenen Systems** oder
+5. den **Status Ihrer aktuellen watchReceiver-Sitzung**.
 
-> **Wichtig:** Ein aktiver Erfassungszeitraum kann gleichzeitig eine fehlgeschlagene Datenabfrage haben. Umgekehrt bedeutet eine erfolgreiche Datenabfrage nicht automatisch, dass der Erfassungszeitraum noch aktiv ist.
+> **Wichtig:** Diese Statusinformationen sind voneinander unabhängig. Ein aktiver Erfassungszeitraum kann beispielsweise gleichzeitig eine fehlgeschlagene Datenabfrage haben. Ebenso bedeutet eine gültige watchReceiver-Sitzung nicht automatisch, dass das URZ erreichbar ist.
 
 ## Status des Erfassungszeitraums
 
@@ -22,7 +23,7 @@ Der Erfassungszeitraum wurde im watchReceiver angelegt, aber noch nicht erfolgre
 **Was sollten Sie tun?**
 Verwenden Sie **„Auf Remote übertragen“**, wenn der Erfassungszeitraum aktiviert werden soll.
 
-Weitere Informationen finden Sie unter [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]]
+Weitere Informationen finden Sie unter [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]].
 
 ### Wird übertragen
 
@@ -68,9 +69,11 @@ Welche weiteren Aktionen möglich sind, hängt vom konkreten Verlauf und dem akt
 
 ### Vom Benutzer deaktiviert
 
-Dieser Status zeigt an, dass eine Deaktivierung des Erfassungszeitraums durch einen Benutzer beziehungsweise den vorgesehenen Benutzerablauf erfolgt ist [[11 - Ansichten und Messungen|11-Ansichten-und-Messungen]]
+Dieser Status zeigt an, dass eine Deaktivierung des Erfassungszeitraums durch einen Benutzer beziehungsweise den vorgesehenen Benutzerablauf erfolgt ist.
 
 Der Erfassungszeitraum befindet sich anschließend nicht mehr in der normalen aktiven Erfassungsphase.
+
+Weitere Informationen zum entsprechenden Ablauf auf der Uhr finden Sie unter [[11 - Ansichten und Messungen|11-Ansichten-und-Messungen]].
 
 ### Wegen Ablauf deaktiviert
 
@@ -81,7 +84,7 @@ Normalerweise ist keine erneute Aktivierung dieses Erfassungszeitraums erforderl
 
 ### Gelöscht
 
-Der Erfassungszeitraum wird im watchReceiver lokal als gelöscht behandelt, und ist nichtmehr sichtbar
+Der Erfassungszeitraum wird im watchReceiver lokal als gelöscht behandelt und ist anschließend in der normalen Ansicht nicht mehr sichtbar.
 
 ## Status der automatischen Datenabfrage
 
@@ -125,7 +128,9 @@ Dieser Zustand kann beispielsweise im Zusammenhang mit einem abgeschlossenen bez
 Die automatische Datenabfrage kann nicht wie vorgesehen weitergeführt werden.
 
 **Was sollten Sie tun?**
-Prüfen Sie die angezeigten Fehlerinformationen und die Erreichbarkeit des angebundenen Systems. Wenn der Fehler bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
+Prüfen Sie die angezeigten Fehlerinformationen und die Erreichbarkeit des angebundenen Systems.
+
+Wenn der Fehler bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
 
 ### Deaktiviert
 
@@ -133,7 +138,7 @@ Für diesen Erfassungszeitraum ist aktuell keine automatische Datenabfrage aktiv
 
 Das kann je nach Zustand des Erfassungszeitraums ein normaler Zustand sein.
 
-**Wichtig:** Ein deaktiviertes Polling ist nicht automatisch ein Fehler.
+> **Wichtig:** Ein deaktiviertes Polling ist nicht automatisch ein Fehler.
 
 ## Status einzelner Datenpunkte
 
@@ -158,9 +163,11 @@ Dies bedeutet noch nicht zwingend, dass er bereits an alle nachgelagerten Zielsy
 
 ### Hochgeladen
 
-Der Datenpunkt wurde erfolgreich in die dafür vorgesehene EDC-Übertragung aufgenommen und nach erfolgreicher Übertragung entsprechend gekennzeichnet. Es sollte eine Zusammenfassung in der Arbeitsliste des IS-H zu dem Patient vorliegen.
+Der Datenpunkt wurde erfolgreich in die dafür vorgesehene EDC-Übertragung aufgenommen und nach erfolgreicher Übertragung entsprechend gekennzeichnet.
 
-**Wichtig:** Dieser Status bezieht sich auf die EDC-Weitergabe und darf nicht mit **„Auf Remote übertragen“** beim Erfassungszeitraum verwechselt werden.
+Es sollte anschließend eine entsprechende Zusammenfassung in der Arbeitsliste des IS-H zum Patienten vorliegen.
+
+> **Wichtig:** Dieser Status bezieht sich auf die EDC-Weitergabe und darf nicht mit **„Auf Remote übertragen“** beim Erfassungszeitraum verwechselt werden.
 
 ### Abruf fehlgeschlagen
 
@@ -173,7 +180,9 @@ Je nach Fehler kann das System einen weiteren Versuch durchführen.
 Die empfangenen Daten konnten nicht erfolgreich für die weitere Verarbeitung aufbereitet werden.
 
 **Was sollten Sie tun?**
-Bei einem vorübergehenden Zustand zunächst abwarten. Wenn der Fehler dauerhaft bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
+Bei einem vorübergehenden Zustand zunächst abwarten.
+
+Wenn der Fehler dauerhaft bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
 
 ## URZ-Status
 
@@ -206,6 +215,37 @@ In der Regel zunächst abwarten beziehungsweise die normale Aktualisierung des w
 
 > **Offener Punkt für Review:** Die fachliche Langform von „URZ“ vor Veröffentlichung festlegen oder die Abkürzung ausschließlich so verwenden, wie sie im Frontend erscheint.
 
+## Sitzungsinformationen
+
+Die **Sitzungsinformationen** zeigen den aktuellen Anmeldestatus im watchReceiver.
+
+Sie sind vom **URZ-Status** zu unterscheiden:
+
+* **URZ-Status** = Ist das angebundene Remote-System erreichbar?
+* **Sitzungsinformationen** = Ist Ihre aktuelle Anmeldung am watchReceiver noch gültig?
+
+### Aktive Sitzung
+
+Wenn eine aktive Sitzung besteht, sind Sie erfolgreich am watchReceiver angemeldet und können die für Ihren Benutzer vorgesehenen Funktionen verwenden.
+
+Falls in diesem Bereich ein Benutzername angezeigt wird, können Sie daran erkennen, mit welcher Anmeldung Sie aktuell arbeiten.
+
+**Was sollten Sie tun?**
+Normalerweise nichts.
+
+### Sitzung abgelaufen oder nicht mehr gültig
+
+Eine Anmeldung am watchReceiver ist nicht unbegrenzt gültig.
+
+<img width="290" height="49" alt="Screenshot 2026-09-02 at 16 34 17" src="https://github.com/user-attachments/assets/664031cb-5eef-447c-ba4d-894a5e9bd80b" />
+
+> Abgelaufene Sitzung
+
+**Was sollten Sie tun?**
+Melden Sie sich erneut mit dem für Sie vorgesehenen API-Key an. Weitere Informationen finden Sie unter [[27 - Anmeldung und abgelaufene Sitzung|27-Anmeldung-und-abgelaufene-Sitzung]]
+
+> **Wichtig:** Eine abgelaufene Sitzung bedeutet nicht, dass das URZ oder ein anderes angebundenes System ausgefallen ist. Umgekehrt kann Ihre Sitzung im watchReceiver weiterhin gültig sein, obwohl der URZ-Status **„nicht erreichbar“** anzeigt.
+
 ## Typische Kombinationen
 
 ### Neuer Erfassungszeitraum
@@ -224,6 +264,7 @@ Der Erfassungszeitraum wurde im watchReceiver angelegt, aber noch nicht für die
 **Erfassungszeitraum:** Aktiv
 **Automatische Datenabfrage:** Geplant oder Läuft
 **URZ-Status:** Online
+**Sitzung:** Aktiv
 
 Das ist eine typische Kombination während einer regulär laufenden Erfassung.
 
@@ -234,13 +275,28 @@ Normalerweise ist keine Aktion erforderlich.
 **Erfassungszeitraum:** Aktiv
 **Automatische Datenabfrage:** Warte auf Wiederholung
 **URZ-Status:** Nicht erreichbar
+**Sitzung:** Kann weiterhin aktiv sein
 
-Der Erfassungszeitraum kann weiterhin aktiv sein, obwohl das Remote-System momentan nicht erreichbar ist.
+Der Erfassungszeitraum kann weiterhin aktiv und Ihre Anmeldung am watchReceiver weiterhin gültig sein, obwohl das Remote-System momentan nicht erreichbar ist.
 
 **Was sollten Sie tun?**
 Zunächst abwarten. Der watchReceiver kann weitere Abfrageversuche vorsehen.
 
 Eine kurzfristige Nichterreichbarkeit bedeutet nicht automatisch, dass bereits erfasste Daten verloren sind.
+
+### Sitzung abgelaufen
+
+**Sitzung:** Abgelaufen beziehungsweise nicht mehr gültig
+**URZ-Status:** Kann weiterhin Online sein
+
+Das bedeutet:
+
+Ihre persönliche Anmeldung am watchReceiver ist nicht mehr gültig. Dies sagt nichts darüber aus, ob das angebundene Remote-System erreichbar ist.
+
+**Was sollten Sie tun?**
+Melden Sie sich erneut mit dem für Sie vorgesehenen API-Key an.
+
+Weitere Informationen finden Sie unter [[27 - Anmeldung und abgelaufene Sitzung|27-Anmeldung-und-abgelaufene-Sitzung]].
 
 ### Beendeter Erfassungszeitraum
 
@@ -249,7 +305,9 @@ Der Erfassungszeitraum kann nach seinem Abschluss beispielsweise als **gesperrt*
 Die automatische Datenabfrage kann anschließend ebenfalls beendet beziehungsweise deaktiviert sein.
 
 **Was sollten Sie tun?**
-Prüfen Sie bei Bedarf, ob die erwarteten Daten vorhanden sind. Starten Sie keine erneute Erfassung innerhalb desselben abgeschlossenen Erfassungszeitraums.
+Prüfen Sie bei Bedarf, ob die erwarteten Daten vorhanden sind.
+
+Starten Sie keine erneute Erfassung innerhalb desselben abgeschlossenen Erfassungszeitraums.
 
 ## Farben der Badges
 
@@ -269,17 +327,21 @@ Grundsätzlich können Farben beispielsweise verwendet werden, um zu unterscheid
 
 ## Wann muss ich selbst etwas tun?
 
-| Anzeige                             | Typische Reaktion                                        |
-| ----------------------------------- | -------------------------------------------------------- |
-| **Ausstehend**                      | Erfassungszeitraum auf Remote übertragen                 |
-| **Aktiv**                           | Normalerweise keine Aktion                               |
-| **Wird übertragen**                 | Warten                                                   |
-| **Polling: Geplant**                | Keine Aktion                                             |
-| **Polling: Läuft**                  | Warten                                                   |
-| **Polling: Warte auf Wiederholung** | Zunächst abwarten                                        |
-| **URZ: nicht erreichbar**           | Später erneut prüfen                                     |
-| **Dauerhafter Fehler**              | Unterstützung kontaktieren                               |
-| **Gesperrt / deaktiviert**          | Normalerweise keine weitere Erfassung in diesem Zeitraum |
+| Anzeige                                    | Typische Reaktion                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------- |
+| **Ausstehend**                             | Erfassungszeitraum auf Remote übertragen                                        |
+| **Aktiv**                                  | Normalerweise keine Aktion                                                      |
+| **Wird übertragen**                        | Warten                                                                          |
+| **Polling: Geplant**                       | Keine Aktion                                                                    |
+| **Polling: Läuft**                         | Warten                                                                          |
+| **Polling: Warte auf Wiederholung**        | Zunächst abwarten                                                               |
+| **URZ: online**                            | Keine Aktion                                                                    |
+| **URZ: nicht erreichbar**                  | Später erneut prüfen; bei länger anhaltendem Problem Unterstützung kontaktieren |
+| **URZ: unbekannt**                         | Zunächst abwarten beziehungsweise Ansicht aktualisieren                         |
+| **Sitzung aktiv**                          | Keine Aktion                                                                    |
+| **Sitzung abgelaufen / nicht mehr gültig** | Erneut am watchReceiver anmelden                                                |
+| **Dauerhafter Fehler**                     | Unterstützung kontaktieren                                                      |
+| **Gesperrt / deaktiviert**                 | Normalerweise keine weitere Erfassung in diesem Zeitraum                        |
 
 ## Wenn ein Status unerwartet bleibt
 
@@ -287,9 +349,10 @@ Wenn ein Status über längere Zeit unverändert oder unerwartet erscheint:
 
 1. Laden Sie die Detailansicht erneut.
 2. Prüfen Sie den URZ-Status.
-3. Prüfen Sie die zuletzt angezeigten Zeitpunkte der automatischen Datenabfrage.
-4. Lesen Sie gegebenenfalls die dazugehörige Fehlermeldung.
-5. Führen Sie keine Debug- oder Wartungsaktion aus, die nicht Teil der normalen Benutzeroberfläche ist.
-6. Wenden Sie sich bei einem dauerhaft ungewöhnlichen Zustand an die zuständige Unterstützung.
+3. Prüfen Sie die Sitzungsinformationen.
+4. Prüfen Sie die zuletzt angezeigten Zeitpunkte der automatischen Datenabfrage.
+5. Lesen Sie gegebenenfalls die dazugehörige Fehlermeldung.
+6. Führen Sie keine Debug- oder Wartungsaktion aus, die nicht Teil der normalen Benutzeroberfläche ist.
+7. Wenden Sie sich bei einem dauerhaft ungewöhnlichen Zustand an die zuständige Unterstützung.
 
 Weitere Hinweise finden Sie unter [[29 - Fehler und Problemlösung|29-Fehler-und-Problemloesung]]
