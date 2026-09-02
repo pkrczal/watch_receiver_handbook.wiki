@@ -4,6 +4,8 @@ Das Dashboard ist die Startseite des watchReceivers nach erfolgreicher Anmeldung
 
 <img width="850" height="500" alt="Screenshot 2026-09-01 at 14 58 47" src="https://github.com/user-attachments/assets/cb9f9f99-5f72-4fa1-9dd9-a5153ed0ceec" />
 
+> Das Dashboard im Überblick
+
 ## Überblick
 
 Auf dem Dashboard sehen Sie die wichtigsten Informationen, die Sie für den Einstieg in Ihre Arbeit mit dem System benötigen.
