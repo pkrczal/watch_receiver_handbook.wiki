@@ -1,166 +1,295 @@
 # Statusanzeigen und Badges
 
-Diese Seite erklärt die verschiedenen Status-Badges in watchReceiver und hilft Ihnen zu verstehen, was diese bedeuten und welche Maßnahmen Sie ergreifen können.
+Im watchReceiver werden verschiedene Statusanzeigen verwendet. Sie zeigen nicht alle dasselbe an.
 
-## Überblick über Statusarten
+Ein Status kann sich beispielsweise beziehen auf:
 
-watchReceiver verwendet mehrere unabhängige Status-Systeme, die jeweils unterschiedliche Aspekte des Datenflusses abbilden:
+1. den **Erfassungszeitraum**,
+2. die **automatische Datenabfrage**,
+3. einen **einzelnen empfangenen Datenpunkt** oder
+4. die **Erreichbarkeit eines angebundenen Systems**.
 
-1. **Erfassungszeitraum-Status** – Lebenszyklus und Remote-Synchronisierungszustand des Erfassungszeitraums
-2. **Polling-Status** – Zustand der automatischen Datenabfrage von der ClinicalWear-Uhr
-3. **Datenpunkt-Status** – Verarbeitungszustand einzelner Messwerte (z.B. Herzfrequenz)
-4. **URZ-Status** – Erreichbarkeit des Clinical Exchange Systems (Remote-Zielort)
+> **Wichtig:** Ein aktiver Erfassungszeitraum kann gleichzeitig eine fehlgeschlagene Datenabfrage haben. Umgekehrt bedeutet eine erfolgreiche Datenabfrage nicht automatisch, dass der Erfassungszeitraum noch aktiv ist.
 
-⚠️ **Wichtig**: Der Polling-Status beschreibt *nicht* den Zustand des gesamten Erfassungszeitraums. Ein Erfassungszeitraum kann z.B. "AKTIV" sein, während das Polling gerade "LÄUFT" (aktive Datenabfrage) oder "FEHLGESCHLAGEN" ist.
+## Status des Erfassungszeitraums
 
----
+Dieser Status beschreibt den aktuellen Zustand des gesamten Erfassungszeitraums im watchReceiver.
 
-## 1. Erfassungszeitraum-Status
+### Ausstehend
 
-Der Erfassungszeitraum-Status zeigt den aktuellen Lebenszyklus und Synchronisierungszustand mit dem Remote-System an.
+Der Erfassungszeitraum wurde im watchReceiver angelegt, aber noch nicht erfolgreich an das angebundene Remote-System übertragen.
 
-| Badge | Status | Bedeutung | Muss ich etwas tun? | Mögliche Aktionen |
-|-------|--------|-----------|---------------------|-------------------|
-| 🟢 Aktiv | `ACTIVE` | Der Erfassungszeitraum läuft. Die ClinicalWear-Uhr kann weiterhin Daten erfassen und übertragen. Alles funktioniert normal. | Nein | Erweitern, Daten synchronisieren, Abfrage ausführen, abmelden |
-| 🔵 Gesperrt | `LOCKED` | Der Erfassungszeitraum ist gesperrt. Neue Daten werden nicht mehr erfasst, aber die bisherigen Daten können noch abgerufen und synchronisiert werden. | Nein (optional Daten abrufen) | Daten synchronisieren, lokal löschen |
-| 🟢 Abgeschlossen | `COMPLETED` | Der Erfassungszeitraum wurde erfolgreich mit dem Remote-System synchronisiert und ist beendet. | Nein | Daten synchronisieren (zur Kontrolle), lokal löschen |
-| ⚪ Ausstehend | `PENDING` | Der Erfassungszeitraum wurde gerade erstellt, existiert aber noch nicht auf dem Remote-System. | Ja – Erfassungszeitraum zum Remote übertragen | Zum Remote übertragen, sperren |
-| 🔵 Wird übertragen | `PUSHING` | Der Erfassungszeitraum wird gerade zum Remote-System übertragen. Warten Sie, bis dies abgeschlossen ist. | Nein (warten) | Keine (Übertragung läuft) |
-| 🟠 Push fehlgeschlagen (wiederholbar) | `PUSH_FAILED_RETRYABLE` | Der Versuch, den Erfassungszeitraum zum Remote zu übertragen, ist fehlgeschlagen, kann aber wiederholt werden. Häufig ist das Remote-System kurzzeitig nicht erreichbar. | Ja – Erneut versuchen | Erneut zum Remote übertragen |
-| 🔴 Push fehlgeschlagen (dauerhaft) | `PUSH_FAILED_PERMANENT` | Der Versuch, den Erfassungszeitraum zum Remote zu übertragen, ist endgültig fehlgeschlagen. Der Remote-Status ist unklar. | Ja – Support kontaktieren | Lokal löschen (nicht empfohlen ohne Support) |
-| 🟠 Push-Ergebnis unbekannt | `PUSH_OUTCOME_UNKNOWN` | Der Status der letzten Remote-Übertragung ist unklar. Dies kann z.B. nach einem Netzwerkabbruch auftreten. | Ja – Status klären durch erneute Synchronisierung | Daten synchronisieren, Erneut zum Remote übertragen |
-| ⚪ Gelöscht | `DELETED` | Der Erfassungszeitraum wurde auf dem Remote-System gelöscht. | Nein (normalerweise) | Lokal löschen, Daten synchronisieren (zur Kontrolle) |
-| ⚪ Vom Benutzer deaktiviert | `DEACTIVATED_BY_USER` | Der Erfassungszeitraum wurde vom Benutzer beendet. Neue Daten werden nicht mehr erfasst. | Nein (optional) | Daten synchronisieren, lokal löschen |
-| ⚪ Vom System deaktiviert (abgelaufen) | `DEACTIVATED_BY_SYSTEM_EXPIRED` | Der Erfassungszeitraum ist abgelaufen. Das System hat ihn automatisch beendet (z.B. nach Erreichen der geplanten Endzeit). | Nein | Daten synchronisieren, lokal löschen |
+**Was sollten Sie tun?**
+Verwenden Sie **„Auf Remote übertragen“**, wenn der Erfassungszeitraum aktiviert werden soll.
 
----
+Weitere Informationen finden Sie unter [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]]
 
-## 2. Polling-Status
+### Wird übertragen
 
-Der Polling-Status beschreibt die automatische Datenabfrage von der ClinicalWear-Uhr. Dieser Status ist **unabhängig** vom Erfassungszeitraum-Status.
+Der Erfassungszeitraum wird gerade an das Remote-System übertragen.
 
-| Badge | Status | Bedeutung | Muss ich etwas tun? | Nächste Schritte |
-|-------|--------|-----------|---------------------|-----------------|
-| ⚪ Deaktiviert | `DISABLED` | Die automatische Datenabfrage ist deaktiviert. Die Uhr wird nicht abgefragt. | Nein (sofern gewünscht) | Manuell Daten abrufen, wenn benötigt |
-| 🔵 Geplant | `SCHEDULED` | Die nächste Datenabfrage ist geplant. Das System wartet auf den nächsten Termin. | Nein | Abwarten, oder manuell sofort abrufen |
-| 🟢 Läuft | `RUNNING` | Die Datenabfrage wird gerade ausgeführt. Die Uhr wird aktuell abgefragt. | Nein | Abwarten, bis abgeschlossen |
-| 🟠 Warte auf Wiederholung | `RETRY_WAIT` | Eine Datenabfrage ist fehlgeschlagen. Das System wartet, bevor es erneut versucht. | Nein (warten) | Abwarten, oder Netzwerk/URZ überprüfen |
-| 🟢 Abgeschlossen | `COMPLETED` | Die Datenabfrage war erfolgreich abgeschlossen. Neue Daten wurden vom Remote importiert. | Nein | Datenpunkte überprüfen oder weitere Abfragen durchführen |
-| 🔴 Fehlgeschlagen (dauerhaft) | `FAILED_PERMANENT` | Die Datenabfrage ist endgültig fehlgeschlagen (z.B. URZ nicht erreichbar). Automatische Abfragen werden eingestellt. | Ja – Fehler überprüfen | URZ-Status überprüfen, Support kontaktieren |
+**Was sollten Sie tun?**
+Warten Sie auf den Abschluss der Aktion.
 
----
+Starten Sie währenddessen keine weitere Aktion für denselben Erfassungszeitraum.
 
-## 3. Datenpunkt-Status
+### Aktiv
 
-Der Datenpunkt-Status zeigt die Verarbeitung einzelner Messwerte (z.B. Herzfrequenzmessungen, Schritte). Diese sind Teil der Datenabfrage.
+Der Erfassungszeitraum befindet sich in der laufenden Erfassungsphase.
 
-| Badge | Status | Bedeutung | Muss ich etwas tun? | Nächste Schritte |
-|-------|--------|-----------|---------------------|-----------------|
-| 🔵 Wird geladen | `FETCHING` | Der Messwert wird gerade von der Uhr abgerufen. | Nein | Abwarten |
-| 🔵 Wird entschlüsselt | `DECRYPTING` | Der Messwert wird gerade entschlüsselt. | Nein | Abwarten |
-| ⚪ Ausstehend | `PENDING` | Der Messwert steht zur Verarbeitung an. | Nein | Abwarten |
-| 🟢 Verarbeitet | `PROCESSED` | Der Messwert wurde erfolgreich verarbeitet. | Nein | Weiterleitung zum Remote prüfen |
-| 🟢 Übertragen | `UPLOADED` | Der Messwert wurde erfolgreich zum Remote-System übertragen. | Nein | Datenaustausch abgeschlossen |
-| 🟠 Abruf fehlgeschlagen (wiederholbar) | `FETCH_FAILED_RETRYABLE` | Der Abruf des Messwerts ist fehlgeschlagen, wird aber automatisch wiederholt. | Nein (automatisch) | Abwarten und Wiederholung prüfen |
-| 🔴 Abruf fehlgeschlagen (dauerhaft) | `FETCH_FAILED_PERMANENT` | Der Abruf ist endgültig fehlgeschlagen. Dieser Messwert kann nicht verarbeitet werden. | Ja – Fehler überprüfen | Logdatei überprüfen, Support kontaktieren |
-| 🟠 Entschlüsselung fehlgeschlagen (wiederholbar) | `DECRYPTION_FAILED_RETRYABLE` | Die Entschlüsselung ist fehlgeschlagen, wird aber automatisch wiederholt. | Nein (automatisch) | Abwarten und Wiederholung prüfen |
-| 🔴 Entschlüsselung fehlgeschlagen (dauerhaft) | `DECRYPTION_FAILED_PERMANENT` | Die Entschlüsselung ist endgültig fehlgeschlagen. Dieser Messwert kann nicht verarbeitet werden. | Ja – Fehler überprüfen | Verschlüsselungsschlüssel überprüfen, Support kontaktieren |
+In diesem Zustand stehen die für eine aktive Erfassung vorgesehenen Funktionen zur Verfügung.
 
----
+**Was sollten Sie tun?**
+Normalerweise nichts. Prüfen Sie bei Bedarf, ob Daten eingehen und ob die automatische Datenabfrage weiterhin funktioniert.
 
-## 4. URZ-Status (Clinical Exchange)
+### Übertragung fehlgeschlagen
 
-Der URZ-Status zeigt die Erreichbarkeit des Clinical Exchange Systems an. Dieses ist die Remote-Zielplattform für Ihre Patientendaten.
+Wenn die Übertragung des Erfassungszeitraums zum Remote-System nicht erfolgreich abgeschlossen werden konnte, zeigt der watchReceiver einen entsprechenden Fehlerstatus.
 
-| Badge | Status | Bedeutung | Muss ich etwas tun? |
-|-------|--------|-----------|---------------------|
-| ⚪ URZ-Status: unbekannt | `UNKNOWN` | Der Status des Clinical Exchange ist noch nicht bekannt. watchReceiver konnte dies noch nicht überprüfen. | Ja – Überprüfung durchführen | 
-| 🟢 URZ-Status: online | `REACHABLE` | Das Clinical Exchange System ist erreichbar und antwortet. Alles ist OK. | Nein |
-| 🔴 URZ-Status: nicht erreichbar | `UNREACHABLE` | Das Clinical Exchange System ist nicht erreichbar (Netzwerk down, System down, etc.). | Ja – Netzwerk/URZ-Status überprüfen |
+Je nach Art des Fehlers kann ein erneuter Versuch möglich sein.
 
----
+**Was sollten Sie tun?**
 
-## Häufige Szenarien
+1. Prüfen Sie die angezeigte Meldung.
+2. Prüfen Sie die Erreichbarkeit des Remote-Systems.
+3. Führen Sie nur dann einen erneuten Übertragungsversuch durch, wenn die Anwendung dies zulässt.
 
-### Szenario 1: Neue Erfassungsperiode erstellt
-- **Erfassungszeitraum-Status**: ⚪ Ausstehend (`PENDING`)
-- **Was das bedeutet**: Der Erfassungszeitraum existiert lokal, wurde aber noch nicht zum Remote übertragen.
-- **Was Sie tun sollten**: Klicken Sie auf "Zum Remote übertragen" um den Erfassungszeitraum zu initialisieren.
-- **Polling-Status**: Deaktiviert oder Geplant (abhängig von Ihrer Konfiguration)
+Bei wiederholten Fehlern wenden Sie sich an die zuständige Unterstützung.
 
-### Szenario 2: Datenabfrage läuft
-- **Erfassungszeitraum-Status**: 🟢 Aktiv (`ACTIVE`)
-- **Polling-Status**: 🟢 Läuft (`RUNNING`)
-- **Datenpunkt-Status**: 🔵 Wird geladen (`FETCHING`) bis 🟢 Übertragen (`UPLOADED`)
-- **Was das bedeutet**: Die Uhr wird abgefragt, Daten werden geladen und verarbeitet.
-- **Was Sie tun sollten**: Abwarten, bis der Abruf abgeschlossen ist.
+> **Wichtig:** Nach einem Verbindungsabbruch kann der tatsächliche Zustand im Remote-System zunächst unklar sein. Starten Sie deshalb nicht mehrfach unmittelbar hintereinander dieselbe Übertragung.
 
-### Szenario 3: Remote nicht erreichbar
-- **URZ-Status**: 🔴 URZ-Status: nicht erreichbar (`UNREACHABLE`)
-- **Polling-Status**: 🟠 Warte auf Wiederholung (`RETRY_WAIT`)
-- **Erfassungszeitraum-Status**: 🟢 Aktiv (`ACTIVE`)
-- **Was das bedeutet**: Das Netzwerk oder das Remote-System ist down. Das System wird die Abfrage später erneut versuchen.
-- **Was Sie tun sollten**: Überprüfen Sie Ihre Netzwerkverbindung und den Status des Clinical Exchange Systems. Die automatische Wiederholung sollte die Situation beheben.
+### Gesperrt
 
-### Szenario 4: Erfassungszeitraum beendet
-- **Erfassungszeitraum-Status**: 🔵 Gesperrt (`LOCKED`) oder ⚪ Vom Benutzer deaktiviert (`DEACTIVATED_BY_USER`)
-- **Polling-Status**: ⚪ Deaktiviert (`DISABLED`)
-- **Datenpunkt-Status**: Alle verarbeitet und 🟢 Übertragen (`UPLOADED`)
-- **Was das bedeutet**: Der Erfassungszeitraum ist aktiv abgeschlossen. Es werden keine neuen Daten mehr erfasst.
-- **Was Sie tun sollten**: Optional Daten final synchronisieren, dann den Erfassungszeitraum lokal löschen.
+Der Erfassungszeitraum ist im watchReceiver gesperrt und befindet sich nicht mehr im normalen aktiven Zustand.
 
----
+**Wichtig:** Der Status **„Gesperrt“** bedeutet nicht automatisch, dass ausschließlich die Aktion **„Lokal sperren“** ausgeführt wurde. Auch andere Abschlussabläufe können zu einem gesperrten lokalen Zustand führen.
 
-## Farbcode-Erklärung
+Welche weiteren Aktionen möglich sind, hängt vom konkreten Verlauf und dem aktuellen Zustand ab.
 
-| Farbe | Kategorie | Bedeutung |
-|-------|-----------|-----------|
-| 🟢 Grün | Erfolg / Aktiv | Status läuft normal oder ist erfolgreich abgeschlossen |
-| 🔵 Blau | Info / In Bearbeitung | Prozess läuft oder System wartet |
-| 🟠 Orange | Warnung / Wiederholbar | Fehler aufgetreten, aber automatische Wiederholung geplant |
-| 🔴 Rot | Fehler / Kritisch | Fehler aufgetreten, manuelle Intervention möglich erforderlich |
-| ⚪ Grau/Weiß | Neutral / Inaktiv | Status ist neutral, deaktiviert oder auf etwas wartet |
+### Vom Benutzer deaktiviert
 
----
+Dieser Status zeigt an, dass eine Deaktivierung des Erfassungszeitraums durch einen Benutzer beziehungsweise den vorgesehenen Benutzerablauf erfolgt ist [[11 - Ansichten und Messungen|11-Ansichten-und-Messungen]]
 
-## Bildbeispiele
+Der Erfassungszeitraum befindet sich anschließend nicht mehr in der normalen aktiven Erfassungsphase.
 
-> 📸 *Placeholder: Sammlung mehrerer Status-Badges aus dem watchReceiver mit anonymisierten Beispieldaten.*
-> 
-> Die folgende Tabelle zeigt die erwartete visuelle Darstellung der verschiedenen Badges:
-> 
-> - Aktiv (grün) neben Gesperrt (blau) nebeneinander
-> - Wird übertragen (blau) neben Push fehlgeschlagen (orange) neben Abruf fehlgeschlagen (rot)
-> - URZ-Status: online (grün) neben URZ-Status: nicht erreichbar (rot)
-> - Läuft (grün) neben Warte auf Wiederholung (orange) neben Fehlgeschlagen (rot)
+### Wegen Ablauf deaktiviert
 
----
+Dieser Status zeigt an, dass der Erfassungszeitraum aufgrund seines zeitlichen Ablaufs nicht mehr aktiv ist.
 
-## Tipps zur Fehlerbehebung
+**Was sollten Sie tun?**
+Normalerweise ist keine erneute Aktivierung dieses Erfassungszeitraums erforderlich. Prüfen Sie bei Bedarf, ob alle erwarteten Daten eingegangen sind.
 
-### Polling wird nicht ausgeführt
-1. Überprüfen Sie den **Polling-Status**: Ist er `DISABLED`?
-2. Überprüfen Sie den **Erfassungszeitraum-Status**: Ist er `ACTIVE` oder `LOCKED`?
-3. Überprüfen Sie den **URZ-Status**: Ist das Clinical Exchange erreichbar?
-4. Manuell abrufen: Klicken Sie auf "Jetzt abfragen" um einen sofortigen Abruf zu starten.
+### Gelöscht
 
-### Daten werden nicht übertragen
-1. Überprüfen Sie **Datenpunkt-Status**: Sind alle `UPLOADED`?
-2. Überprüfen Sie **Erfassungszeitraum-Status**: Ist er in einem aktiven Zustand (ACTIVE, LOCKED, etc.)?
-3. Wenn Datenpunkte `FETCH_FAILED_*` oder `DECRYPTION_FAILED_*` sind:
-   - Versuchen Sie erneut zu synchronisieren
-   - Kontaktieren Sie Support, wenn der Fehler dauerhaft ist
-4. Überprüfen Sie **URZ-Status**: Ist das Remote-System erreichbar?
+Der Erfassungszeitraum wird im watchReceiver lokal als gelöscht behandelt, und ist nichtmehr sichtbar
 
-### Erfassungszeitraum bleibt im Status "PENDING"
-1. Überprüfen Sie den **URZ-Status**: Muss das Remote-System erreichbar sein?
-2. Klicken Sie auf "Zum Remote übertragen" um die Übertragung zu initiieren
-3. Wenn die Übertragung fehlschlägt, prüfen Sie die Fehlermeldung und den Remote-Status
+## Status der automatischen Datenabfrage
 
----
+Der watchReceiver fragt während eines laufenden Erfassungszeitraums regelmäßig nach neuen Informationen und Daten.
 
-## Verwandte Ressourcen
+Im Frontend kann dieser Mechanismus als **Polling** beziehungsweise **Polling-Job** bezeichnet werden.
 
-- [Erfassungszeiträume verwalten](./Erfassungszeitraeume-verwalten.md)
-- [Fehlerbehebung und Support](./Fehlerbehebung.md)
-- [Datenfluss verstehen](./Datenfluss.md)
+Der Polling-Status beschreibt nur diese automatische Abfrage und **nicht** den Zustand des gesamten Erfassungszeitraums.
+
+### Geplant
+
+Eine weitere automatische Abfrage ist vorgesehen.
+
+**Was sollten Sie tun?**
+Nichts. Der watchReceiver wartet auf den nächsten geplanten Zeitpunkt.
+
+### Läuft
+
+Eine automatische Abfrage wird gerade durchgeführt.
+
+**Was sollten Sie tun?**
+Warten Sie auf den Abschluss.
+
+### Warte auf Wiederholung
+
+Eine vorherige Abfrage war nicht erfolgreich. Der watchReceiver wartet, bevor automatisch ein weiterer Versuch durchgeführt wird.
+
+**Was sollten Sie tun?**
+Normalerweise zunächst abwarten.
+
+Prüfen Sie bei wiederholten Fehlern zusätzlich die Erreichbarkeit des Remote-Systems.
+
+### Abgeschlossen
+
+Die automatische Abfrage für diesen Erfassungszeitraum wird nicht weiter regulär fortgeführt.
+
+Dieser Zustand kann beispielsweise im Zusammenhang mit einem abgeschlossenen beziehungsweise nicht mehr aktiven Erfassungszeitraum auftreten.
+
+### Dauerhaft fehlgeschlagen
+
+Die automatische Datenabfrage kann nicht wie vorgesehen weitergeführt werden.
+
+**Was sollten Sie tun?**
+Prüfen Sie die angezeigten Fehlerinformationen und die Erreichbarkeit des angebundenen Systems. Wenn der Fehler bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
+
+### Deaktiviert
+
+Für diesen Erfassungszeitraum ist aktuell keine automatische Datenabfrage aktiv.
+
+Das kann je nach Zustand des Erfassungszeitraums ein normaler Zustand sein.
+
+**Wichtig:** Ein deaktiviertes Polling ist nicht automatisch ein Fehler.
+
+## Status einzelner Datenpunkte
+
+Die Tabelle der empfangenen Daten besitzt zusätzlich Statusanzeigen für einzelne Datenpunkte.
+
+Ein **Datenpunkt** ist dabei ein vom System empfangener Datensatz beziehungsweise ein Datenpaket. Er ist nicht mit einem einzelnen Herzfrequenz- oder Temperaturmesswert gleichzusetzen.
+
+Der Datenpunktstatus beschreibt, wie weit die Verarbeitung dieses Datensatzes fortgeschritten ist.
+
+### Ausstehend
+
+Der Datenpunkt wurde empfangen beziehungsweise steht für die weitere Verarbeitung bereit.
+
+**Was sollten Sie tun?**
+Normalerweise nichts.
+
+### Verarbeitet
+
+Der Datenpunkt wurde im watchReceiver erfolgreich verarbeitet.
+
+Dies bedeutet noch nicht zwingend, dass er bereits an alle nachgelagerten Zielsysteme weitergegeben wurde.
+
+### Hochgeladen
+
+Der Datenpunkt wurde erfolgreich in die dafür vorgesehene EDC-Übertragung aufgenommen und nach erfolgreicher Übertragung entsprechend gekennzeichnet. Es sollte eine Zusammenfassung in der Arbeitsliste des IS-H zu dem Patient vorliegen.
+
+**Wichtig:** Dieser Status bezieht sich auf die EDC-Weitergabe und darf nicht mit **„Auf Remote übertragen“** beim Erfassungszeitraum verwechselt werden.
+
+### Abruf fehlgeschlagen
+
+Der Datenpunkt konnte nicht wie vorgesehen abgerufen werden.
+
+Je nach Fehler kann das System einen weiteren Versuch durchführen.
+
+### Entschlüsselung fehlgeschlagen
+
+Die empfangenen Daten konnten nicht erfolgreich für die weitere Verarbeitung aufbereitet werden.
+
+**Was sollten Sie tun?**
+Bei einem vorübergehenden Zustand zunächst abwarten. Wenn der Fehler dauerhaft bestehen bleibt, wenden Sie sich an die zuständige Unterstützung.
+
+## URZ-Status
+
+Der URZ-Status zeigt die Erreichbarkeit des angebundenen Remote-Systems.
+
+Er beschreibt **nicht**, ob alle dort vorhandenen Daten aktuell oder vollständig sind.
+
+### URZ-Status: online
+
+Das angebundene System konnte erfolgreich erreicht werden.
+
+**Was sollten Sie tun?**
+Nichts.
+
+### URZ-Status: nicht erreichbar
+
+Das angebundene System konnte bei der Prüfung nicht erreicht werden.
+
+**Was sollten Sie tun?**
+Warten Sie zunächst und prüfen Sie den Status später erneut.
+
+Wenn der Zustand längere Zeit bestehen bleibt und dadurch notwendige Aktionen nicht möglich sind, wenden Sie sich an die zuständige Unterstützung.
+
+### URZ-Status: unbekannt
+
+Die Erreichbarkeit konnte noch nicht bestimmt werden beziehungsweise es liegt aktuell noch kein verlässliches Prüfergebnis vor.
+
+**Was sollten Sie tun?**
+In der Regel zunächst abwarten beziehungsweise die normale Aktualisierung des watchReceivers verwenden.
+
+> **Offener Punkt für Review:** Die fachliche Langform von „URZ“ vor Veröffentlichung festlegen oder die Abkürzung ausschließlich so verwenden, wie sie im Frontend erscheint.
+
+## Typische Kombinationen
+
+### Neuer Erfassungszeitraum
+
+**Erfassungszeitraum:** Ausstehend
+
+Das bedeutet:
+
+Der Erfassungszeitraum wurde im watchReceiver angelegt, aber noch nicht für die aktive Erfassung im Remote-System bereitgestellt.
+
+**Nächster Schritt:**
+**„Auf Remote übertragen“**
+
+### Laufende Erfassung
+
+**Erfassungszeitraum:** Aktiv
+**Automatische Datenabfrage:** Geplant oder Läuft
+**URZ-Status:** Online
+
+Das ist eine typische Kombination während einer regulär laufenden Erfassung.
+
+Normalerweise ist keine Aktion erforderlich.
+
+### Vorübergehendes Verbindungsproblem
+
+**Erfassungszeitraum:** Aktiv
+**Automatische Datenabfrage:** Warte auf Wiederholung
+**URZ-Status:** Nicht erreichbar
+
+Der Erfassungszeitraum kann weiterhin aktiv sein, obwohl das Remote-System momentan nicht erreichbar ist.
+
+**Was sollten Sie tun?**
+Zunächst abwarten. Der watchReceiver kann weitere Abfrageversuche vorsehen.
+
+Eine kurzfristige Nichterreichbarkeit bedeutet nicht automatisch, dass bereits erfasste Daten verloren sind.
+
+### Beendeter Erfassungszeitraum
+
+Der Erfassungszeitraum kann nach seinem Abschluss beispielsweise als **gesperrt**, **vom Benutzer deaktiviert** oder **wegen Ablauf deaktiviert** angezeigt werden.
+
+Die automatische Datenabfrage kann anschließend ebenfalls beendet beziehungsweise deaktiviert sein.
+
+**Was sollten Sie tun?**
+Prüfen Sie bei Bedarf, ob die erwarteten Daten vorhanden sind. Starten Sie keine erneute Erfassung innerhalb desselben abgeschlossenen Erfassungszeitraums.
+
+## Farben der Badges
+
+Farben helfen bei der schnellen Orientierung. Die genaue Bedeutung ergibt sich jedoch immer aus dem **Text des Badges**.
+
+Verlassen Sie sich deshalb nicht ausschließlich auf die Farbe.
+
+Grundsätzlich können Farben beispielsweise verwendet werden, um zu unterscheiden zwischen:
+
+* normalem beziehungsweise erfolgreichem Zustand,
+* laufendem Vorgang,
+* Warnung,
+* Fehler und
+* neutralem beziehungsweise abgeschlossenem Zustand.
+
+> **Wichtig:** Die tatsächlichen Farben werden zentral durch den watchReceiver festgelegt und können sich je nach Status unterscheiden. Die Beschriftung des Badges ist maßgeblich.
+
+## Wann muss ich selbst etwas tun?
+
+| Anzeige                             | Typische Reaktion                                        |
+| ----------------------------------- | -------------------------------------------------------- |
+| **Ausstehend**                      | Erfassungszeitraum auf Remote übertragen                 |
+| **Aktiv**                           | Normalerweise keine Aktion                               |
+| **Wird übertragen**                 | Warten                                                   |
+| **Polling: Geplant**                | Keine Aktion                                             |
+| **Polling: Läuft**                  | Warten                                                   |
+| **Polling: Warte auf Wiederholung** | Zunächst abwarten                                        |
+| **URZ: nicht erreichbar**           | Später erneut prüfen                                     |
+| **Dauerhafter Fehler**              | Unterstützung kontaktieren                               |
+| **Gesperrt / deaktiviert**          | Normalerweise keine weitere Erfassung in diesem Zeitraum |
+
+## Wenn ein Status unerwartet bleibt
+
+Wenn ein Status über längere Zeit unverändert oder unerwartet erscheint:
+
+1. Laden Sie die Detailansicht erneut.
+2. Prüfen Sie den URZ-Status.
+3. Prüfen Sie die zuletzt angezeigten Zeitpunkte der automatischen Datenabfrage.
+4. Lesen Sie gegebenenfalls die dazugehörige Fehlermeldung.
+5. Führen Sie keine Debug- oder Wartungsaktion aus, die nicht Teil der normalen Benutzeroberfläche ist.
+6. Wenden Sie sich bei einem dauerhaft ungewöhnlichen Zustand an die zuständige Unterstützung.
+
+Weitere Hinweise finden Sie unter [[29 - Fehler und Problemlösung|29-Fehler-und-Problemloesung]]
