@@ -139,6 +139,20 @@ Ein Gerätestatus und der Status eines Erfassungszeitraums sind nicht dasselbe.
 
 Weitere Statusarten, beispielsweise Informationen zu angebundenen Systemen oder zur Datenübertragung, werden auf den jeweiligen Detailseiten erklärt.
 
+## Schnelle Navigation über die Seitenleiste
+
+Die Seitenleiste ermöglicht es zu jedem Zeitpunkt zu den wichtigsten Übersichtsseiten zu gelangen. Dies geschieht durch einfaches Anwählen der Fläche in der Seitenleiste. Die Verfügbaren Einstiegspunkte sind:
+
+1. Dashboard
+2. Erfassungszeiträume
+3. Patienten
+
+<img width="1045" height="1091" alt="Screenshot 2026-09-02 at 11 18 48" src="https://github.com/user-attachments/assets/26325086-73b9-493e-bd4c-87da8340dd93" />
+
+> Ausgeklappte Seitenleiste auf Übersicht: "Dashboard"
+
+
+
 ## Von hier aus weiterarbeiten
 
 Das Dashboard dient vor allem zur Orientierung.
