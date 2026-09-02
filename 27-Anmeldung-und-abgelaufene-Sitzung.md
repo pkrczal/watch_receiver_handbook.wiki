@@ -26,7 +26,7 @@ Sie sehen dann das Dashboard [[20 - Dashboard|20-Dashboard]]
 
 ### Was kann ich machen, wenn die Anmeldemaske nicht sichtbar ist?
 
-Klicken Sie der linken oberen Ecke des Bilschirms auf das "neu laden" Symbol
+Klicken Sie der linken oberen Ecke des Bilschirms auf das "neu laden" Symbol **ORDER** einfach `F5` auf der Tastatur drücken
 
 <img width="202" height="36" alt="Screenshot 2026-09-02 at 16 48 21" src="https://github.com/user-attachments/assets/059b029f-032f-48be-b371-19146fe1682c" />
 
