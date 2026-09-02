@@ -1,115 +1,177 @@
 # Einen Erfassungszeitraum anlegen
 
-Diese Anleitung beschreibt den tatsächlichen Ablauf in Watch Receiver von der Eingabe einer Fallnummer bis zu einem neu angelegten Erfassungszeitraum.
+Diese Anleitung beschreibt den normalen Ablauf vom Aufrufen eines Patienten über die Fallnummer bis zu einem neuen aktiven Erfassungszeitraum.
+
+> **Wichtig:** Das Anlegen eines Erfassungszeitraums im watchReceiver und die anschließende Aktivierung für die ClinicalWear-Uhr sind zwei getrennte Schritte.
 
 ## Voraussetzungen
 
-- Sie sind im Watch Receiver angemeldet.
-- Für den gewünschten Patienten liegt eine gültige Fallnummer vor.
-- Mindestens ein Datenerfassungsgerät ist im System konfiguriert und aktiviert.
-- Für den Patienten existiert noch kein nicht gesperrter Erfassungszeitraum.
+Bevor Sie beginnen, benötigen Sie:
 
-## Schritt 1: Patient über die Fallnummer auswählen
+1. eine aktive Anmeldung am watchReceiver,
+2. die Fallnummer des gewünschten Patienten und
+3. eine ClinicalWear-Uhr
 
-1. Öffnen Sie im Dashboard die Aktion **Neuer Patient** oder in der Patientenliste die Aktion **Patient registrieren / öffnen**.
-2. Tragen Sie im Feld **Fallnummer** die Fallnummer des gewünschten Patienten ein.
-3. Klicken Sie auf **Patient registrieren / öffnen**.
+**Außerdem** darf kein bestehender Erfassungszeitraum die Erstellung eines neuen Zeitraums für diesen Patienten oder das gewünschte Gerät verhindern.
 
-🖼️ Bildplatzhalter: Screenshot des Eingabefelds für die Fallnummer und der dazugehörigen Aktion.
+## Schritt 1: Patient über die Fallnummer aufrufen
 
-Hinweis: Die Anfrage kann mehrere Sekunden dauern. Wenn eine gültige Fallnummer nicht gefunden wird, warten Sie etwa 1 Minute und versuchen Sie es erneut.
+Öffnen Sie zunächst den Bereich zum Registrieren beziehungsweise Aufrufen eines Patienten.
+
+1. Geben Sie die **Fallnummer** des gewünschten Patienten ein.
+2. Wählen Sie **„Patient registrieren / öffnen“** Aktion.
+3. Warten Sie, bis die Patientendaten geladen wurden.
+
+<img width="631" height="523" alt="Screenshot 2026-09-02 at 14 53 30" src="https://github.com/user-attachments/assets/72107f6c-e5e3-4446-9470-711239cb2515" />
+
+Wenn die Fallnummer nicht verarbeitet werden kann, beachten Sie die angezeigte Meldung. Prüfen Sie insbesondere, ob die Fallnummer korrekt eingegeben wurde, oder **warten Sie ein paar Minuten** und versuchen es erneut.
 
 ## Schritt 2: Patientendaten prüfen
 
-1. Nach erfolgreicher Eingabe öffnet sich automatisch die Detailansicht des Patienten.
-2. Prüfen Sie dort mindestens folgende Angaben:
-   - Vorname
-   - Nachname
-   - Fallnummer
-   - Patienten-ID
-   - Geburtsdatum
-3. Prüfen Sie zusätzlich den Status **PMS-Aktualität**.
+Nach erfolgreichem Laden öffnet sich automatisch die zugehörige Patientenansicht [[21 - Patientenansicht|21-Patientenansicht]]
 
-Die Patientendaten werden beim Registrieren des Patienten automatisch über die Fallnummer geladen. Beim Öffnen der Patientendetails wird außerdem geprüft, ob eine Aktualisierung aus dem PMS erforderlich ist.
+Prüfen Sie vor dem Anlegen des Erfassungszeitraums mindestens:
 
-🖼️ Bildplatzhalter: Screenshot der geladenen Patientendaten vor der Bestätigung.
+* Vorname,
+* Nachname,
+* Geburtsdatum,
+* Fallnummer und
+* Patienten-ID (optional).
 
-Hinweis: Prüfen Sie vor dem Fortfahren, ob Name und Geburtsdatum zum gewünschten Patienten gehören.
+**Wichtig:** Stellen Sie sicher, dass die angezeigten Daten zum gewünschten Patienten gehören, bevor Sie fortfahren.
 
-## Schritt 3: ClinicalWear-Uhr auswählen
+## Schritt 3: Neuen Erfassungszeitraum starten
 
-1. Wechseln Sie im Patientenbereich **Erfassungszeitraum** auf **Erfassungszeitraum erstellen**.
-2. Falls Sie den Ablauf über das Dashboard von einer Gerätekachel aus gestartet haben, ist die Uhr möglicherweise bereits vorausgewählt.
-3. Falls keine Uhr vorausgewählt ist, wählen Sie im Feld **Datenerfassungsgerät** eine aktive ClinicalWear-Uhr aus.
+Suchen Sie in der Patientenansicht den Bereich **Erfassungszeitraum**.
 
-Es ist immer eine Uhr erforderlich. Ohne ausgewähltes Datenerfassungsgerät kann der Erfassungszeitraum nicht erstellt werden.
+Wenn für diesen Patienten ein neuer Erfassungszeitraum erstellt werden kann, steht dort die Aktion:
 
-🖼️ Bildplatzhalter: Screenshot der Auswahl der ClinicalWear-Uhr.
+**„Erfassungszeitraum erstellen“** zur Verfügung.
 
-Hinweis: Wenn keine aktive Uhr auswählbar ist, kann kein Erfassungszeitraum angelegt werden.
+Wählen Sie diese Aktion, um die Eingabemaske zu öffnen.
 
-## Schritt 4: Zeitraum festlegen
+<img width="1189" height="702" alt="Screenshot 2026-09-02 at 14 41 12" src="https://github.com/user-attachments/assets/57a6ed31-24a0-46d1-9618-b72959e8c7a7" />
 
-1. Tragen Sie **Startdatum und -zeit** ein.
-2. Tragen Sie **Enddatum und -zeit** ein.
+> Patient ohne aktiven Erfassungszeitraum
 
-Erforderlich sind genau diese Angaben:
+## Schritt 4: ClinicalWear-Uhr auswählen
 
-- Startdatum und -zeit
-- Enddatum und -zeit
-- Datenerfassungsgerät
+Wählen Sie im Feld **Datenerfassungsgerät** die ClinicalWear-Uhr aus, die für diesen Patienten verwendet werden soll.
 
-Weitere Optionen sind in diesem Schritt nicht vorhanden.
+Ein Erfassungszeitraum benötigt eine zugeordnete Uhr.
 
-Standardmäßig setzt die Oberfläche beim Öffnen der Maske einen Startzeitpunkt auf den aktuellen Zeitpunkt und einen Endzeitpunkt eine Stunde später. Diese Werte können angepasst werden.
+<img width="958" height="663" alt="Screenshot 2026-09-02 at 15 00 41" src="https://github.com/user-attachments/assets/9f835cf1-2c7a-48f4-944a-f129d152656e" />
 
-🖼️ Bildplatzhalter: Screenshot der Eingabe von Start- und Endzeitpunkt.
 
-Hinweis: Das Enddatum darf nicht vor dem Startdatum liegen.
+**Prüfen Sie die Geräteauswahl sorgfältig.**
+Die ausgewählte Uhr wird anschließend diesem Erfassungszeitraum zugeordnet. Wenn Sie sich unsicher sind, welches physische Gerät das richtige ist: Der Gerätename wird immer auf dem WatchFace angezeigt. Mehr Informationen finden Sie dazu unter [[11 - Ansichten und Messungen|11-Ansichten-und-Messungen]]
 
-## Schritt 5: Erfassungszeitraum erstellen
+Wenn keine geeignete ClinicalWear-Uhr ausgewählt werden kann, kann der Erfassungszeitraum nicht wie vorgesehen angelegt werden.
 
-1. Prüfen Sie im Kopf der Seite noch einmal, ob der richtige Patient angezeigt wird.
-2. Klicken Sie auf **Erfassungszeitraum erstellen**.
+## Schritt 5: Start und Ende festlegen
 
-Für den Benutzer sichtbare Validierungen:
+Legen Sie nun den gewünschten Zeitraum fest.
 
-- Startdatum ist erforderlich.
-- Enddatum ist erforderlich.
-- Das Enddatum darf nicht vor dem Startdatum liegen.
-- Ein Patient muss ausgewählt sein.
-- Eine ClinicalWear-Uhr muss ausgewählt sein.
-- Wenn das ausgewählte Datenerfassungsgerät bereits von einem anderen Erfassungszeitraum verwendet wird, wird die Erstellung abgelehnt.
-- Wenn für den Patienten bereits ein nicht gesperrter Erfassungszeitraum vorhanden ist, ist die Erstellung nicht verfügbar.
+Erforderlich sind:
 
-Nach erfolgreicher Erstellung öffnet Watch Receiver automatisch die Detailansicht des neu angelegten Erfassungszeitraums. Der neue Erfassungszeitraum wird zunächst lokal mit dem Status **Ausstehend** angelegt.
+* **Startdatum und -zeit**
+* **Enddatum und -zeit**
 
-🖼️ Bildplatzhalter: Screenshot des erfolgreich angelegten Erfassungszeitraums.
+Achten Sie darauf, dass der Endzeitpunkt nach dem Startzeitpunkt liegt.
 
-## Schritt 6: Prüfen, ob der Erfassungszeitraum aktiv ist
+<img width="923" height="1391" alt="Screenshot 2026-09-02 at 15 08 33" src="https://github.com/user-attachments/assets/dfb30632-5357-447c-bfcd-1d549a4714d3" />
 
-1. Öffnen Sie in der Detailansicht des neu angelegten Erfassungszeitraums den Bereich **Aktionen**.
-2. Prüfen Sie den angezeigten Status des Erfassungszeitraums.
+> Erstellung eines neuen Zeitraums mit geöffneten Datumsdialog
 
-Direkt nach der Erstellung ist der Erfassungszeitraum noch nicht aktiv. Damit er aktiv wird, muss anschließend die Aktion **Auf Remote übertragen** ausgeführt werden. Erst danach kann der Erfassungszeitraum in den Status **Aktiv** wechseln.
+Prüfen Sie die Zeitangaben vor dem Erstellen noch einmal sorgfältig. Ein Zeitraum kann um max. 7 Tag nach ursptünglichem Enddatum verlängert werden. Mehr dazu finden Sie unter [[24 - Aktionen eines Erfassungszeitraums|24-Aktionen-eines-Erfassungszeitraums]]
 
-Hinweis: Die erfolgreiche lokale Erstellung allein startet die Erfassung noch nicht auf der Uhr.
+## Schritt 6: Erfassungszeitraum erstellen
 
-## Wenn die Erstellung nicht möglich ist
+Kontrollieren Sie vor dem Absenden noch einmal:
 
-- **Fallnummer nicht gefunden:** Für die angegebene Fallnummer wurde kein Patient gefunden.
-- **Patientendaten derzeit nicht verfügbar:** Die Patientendatenquelle ist momentan nicht erreichbar.
-- **Keine aktive Uhr verfügbar:** Ohne aktives Datenerfassungsgerät ist keine Erstellung möglich.
-- **Uhr bereits belegt:** Das ausgewählte Datenerfassungsgerät wird bereits von einem anderen Erfassungszeitraum verwendet.
-- **Erstellung gesperrt:** Für diesen Patienten ist bereits ein nicht gesperrter Erfassungszeitraum vorhanden.
-- **Ungültige Eingaben:** Fehlende Zeitangaben oder ein Endzeitpunkt vor dem Startzeitpunkt verhindern die Erstellung.
+1. Ist der richtige Patient geöffnet?
+2. Ist die richtige ClinicalWear-Uhr ausgewählt?
+3. Stimmen Start- und Endzeitpunkt?
 
-## Bilder
+Wählen Sie anschließend:
 
-Nur anonymisierte Beispieldaten verwenden.
+**„Erfassungszeitraum erstellen“**
 
-- 🖼️ Bildplatzhalter: Screenshot des Eingabefelds für die Fallnummer und der dazugehörigen Aktion.
-- 🖼️ Bildplatzhalter: Screenshot der geladenen Patientendaten vor der Bestätigung.
-- 🖼️ Bildplatzhalter: Screenshot der Auswahl der ClinicalWear-Uhr.
-- 🖼️ Bildplatzhalter: Screenshot der Eingabe von Start- und Endzeitpunkt.
-- 🖼️ Bildplatzhalter: Screenshot des erfolgreich angelegten Erfassungszeitraums.
+Der watchReceiver prüft die Angaben und legt den Erfassungszeitraum an.
+
+Nach erfolgreicher Erstellung wird die Detailansicht des neuen Erfassungszeitraums geöffnet [[23 - Detailansicht eines Erfassungszeitraums|23-Detailansicht-eines-Erfassungszeitraums]]
+
+## Schritt 7: Erfassungszeitraum auf Remote übertragen
+
+**Die erfolgreiche Erstellung im watchReceiver allein reicht noch nicht aus, damit der Erfassungszeitraum auf der ClinicalWear-Uhr verwendet werden kann.**
+
+Der neu erstellte Erfassungszeitraum befindet sich zunächst in einem vorbereitenden Zustand.
+
+<img width="1000" height="750" alt="Screenshot 2026-09-02 at 15 12 55" src="https://github.com/user-attachments/assets/49249aa8-f3ac-4581-8176-b7e6cde59ff6" />
+
+> Erfassungszeitrum im Zustand "Ausstehend"
+
+Wenn alle Daten korrekt sind, wählen Sie die Aktion:
+
+**„Auf Remote übertragen“**
+
+Erst durch diesen zusätzlichen Schritt wird der Erfassungszeitraum an das angebundene Remote-System übertragen.
+
+## Schritt 8: Status „Aktiv“ prüfen
+
+Nach erfolgreicher Übertragung prüfen Sie den Status des Erfassungszeitraums.
+
+Für die normale Datenerfassung sollte der Erfassungszeitraum anschließend als **aktiv** angezeigt werden.
+
+<img width="1000" height="750" alt="Screenshot 2026-09-02 at 15 17 59" src="https://github.com/user-attachments/assets/b4af55c4-b3f6-40f2-9949-28c53cf7f15b" />
+
+> Ansicht einer aktiven Umfrage
+
+Erst jetzt sollte die zugeordnete ClinicalWear-Uhr für diesen Erfassungszeitraum verwendet werden [[10 - Startseite und gesperrter Zustand|10-Startseite-und-gesperrter-Zustand]]
+
+### ClinicalWear-Uhr bereits belegt
+
+Eine Uhr, die bereits einem anderen relevanten Erfassungszeitraum zugeordnet ist, kann möglicherweise nicht erneut verwendet werden.
+
+Wählen Sie ein anderes verfügbares Gerät oder prüfen Sie zunächst den bestehenden Erfassungszeitraum.
+
+### Neuer Erfassungszeitraum für den Patienten nicht möglich
+
+Ein bereits vorhandener Erfassungszeitraum kann das Anlegen eines weiteren Zeitraums verhindern.
+
+Öffnen Sie den vorhandenen Erfassungszeitraum und prüfen Sie dessen Status, und beenden Sie einen nicht benötigten Zeitraum [[24 - Aktionen eines Erfassungszeitraums|24-Aktionen-eines-Erfassungszeitraums]] 
+
+Versuchen Sie nicht, die Einschränkung durch einen anderen Erstellungsweg zu umgehen.
+
+### Start- oder Endzeitpunkt ungültig
+
+Prüfen Sie:
+
+* ob beide Zeitpunkte angegeben wurden und
+* ob der Endzeitpunkt nach dem Startzeitpunkt liegt.
+
+## Der gesamte Ablauf auf einen Blick
+
+```text
+Fallnummer eingeben
+        ↓
+Patientendaten laden
+        ↓
+Patientendaten prüfen
+        ↓
+Erfassungszeitraum erstellen
+        ↓
+ClinicalWear-Uhr auswählen
+        ↓
+Start und Ende festlegen
+        ↓
+Lokal erstellen
+        ↓
+Auf Remote übertragen
+        ↓
+Status „Aktiv“ prüfen
+        ↓
+ClinicalWear-Uhr verwenden
+```
+
+**Merke:** Ein im watchReceiver angelegter Erfassungszeitraum ist nicht automatisch bereits auf der ClinicalWear-Uhr aktiv. Prüfen Sie nach der Erstellung immer die erfolgreiche Remote-Übertragung und anschließend den Status. Bei Fehlern gehen Sie zu [[29 - Fehler und Problemlösung|29-Fehler-und-Problemloesung]]
