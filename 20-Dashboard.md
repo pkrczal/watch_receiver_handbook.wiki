@@ -40,7 +40,7 @@ Je nach aktuellem Stand der Anwendung werden dort beispielsweise Zahlen zu folge
 
 Diese Werte dienen als schneller Überblick. Für weitere Informationen öffnen Sie die jeweilige Detailansicht.
 
-<img width="1000" height="580" alt="Screenshot 2026-09-02 at 10 38 34" src="https://github.com/user-attachments/assets/67574a9d-e033-44e7-a720-055d6fc14760" />
+<img width="1000" height="500" alt="Screenshot 2026-09-02 at 10 38 34" src="https://github.com/user-attachments/assets/67574a9d-e033-44e7-a720-055d6fc14760" />
 
 
 ## Datenerfassungsgeräte
