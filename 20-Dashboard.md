@@ -147,7 +147,7 @@ Die Seitenleiste ermöglicht es zu jedem Zeitpunkt zu den wichtigsten Übersicht
 2. Erfassungszeiträume
 3. Patienten
 
-<img width="1045" height="1091" alt="Screenshot 2026-09-02 at 11 18 48" src="https://github.com/user-attachments/assets/26325086-73b9-493e-bd4c-87da8340dd93" />
+<img width="900" height="1000" alt="Screenshot 2026-09-02 at 11 18 48" src="https://github.com/user-attachments/assets/26325086-73b9-493e-bd4c-87da8340dd93" />
 
 > Ausgeklappte Seitenleiste auf Übersicht: "Dashboard"
 
