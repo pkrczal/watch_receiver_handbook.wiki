@@ -4,7 +4,7 @@ Die Patientenansicht zeigt die wichtigsten Informationen zu einem Patienten und 
 
 Von hier aus können Sie einen bestehenden Erfassungszeitraum öffnen oder – sofern dies aktuell möglich ist – einen neuen Erfassungszeitraum anlegen.
 
-<img width="1000" height="900" alt="Screenshot 2026-09-02 at 11 28 39" src="https://github.com/user-attachments/assets/302f81d4-303e-475a-b4a6-a6ba2e3dbcd1" />
+<img width="1000" height="850" alt="Screenshot 2026-09-02 at 11 28 39" src="https://github.com/user-attachments/assets/302f81d4-303e-475a-b4a6-a6ba2e3dbcd1" />
 
 > Patientenübersicht, ohne aktiven Erfassungszeitraum
 
@@ -32,13 +32,13 @@ Von hier aus können Sie einen bestehenden Erfassungszeitraum öffnen oder – s
 
 2. Suchen Sie den gewünschten Patienten.
 
-<img width="1244" height="400" alt="Screenshot 2026-09-02 at 11 43 38" src="https://github.com/user-attachments/assets/81e28b56-55f2-473d-8bba-15ca3b7e7456" />
+<img width="1000" height="350" alt="Screenshot 2026-09-02 at 11 43 38" src="https://github.com/user-attachments/assets/81e28b56-55f2-473d-8bba-15ca3b7e7456" />
 
 > Suche über Fallnummer / Nachname
 
 3. Öffnen Sie den entsprechenden Eintrag.
 
-<img width="1196" height="350" alt="Screenshot 2026-09-02 at 11 45 37" src="https://github.com/user-attachments/assets/30892e45-bfac-4f33-ad91-3e1e269f4892" />
+<img width="1000" height="310" alt="Screenshot 2026-09-02 at 11 45 37" src="https://github.com/user-attachments/assets/30892e45-bfac-4f33-ad91-3e1e269f4892" />
 
 > Auswahlmöglichkeiten des Gefundenen Eintrags
 
