@@ -1,198 +1,220 @@
 # Detailansicht eines Erfassungszeitraums
 
-Diese Seite erklärt sämtliche Informationsbereiche, die in der Detailansicht eines aktiven oder abgeschlossenen Erfassungszeitraums angezeigt werden.
+Die Detailansicht zeigt alle wichtigen Informationen zu einem einzelnen Erfassungszeitraum.
 
-> **Info**: Die Bedienung der verfügbaren Aktionsbuttons wird auf der Seite [Erfassungszeitraum-Aktionen](Erfassungszeitraum-Aktionen.md) dokumentiert.
+Hier können Sie kontrollieren:
 
----
+* für welchen Patienten die Erfassung durchgeführt wird,
+* welche ClinicalWear-Uhr zugeordnet ist,
+* wann der Erfassungszeitraum beginnt und endet,
+* welchen Status er aktuell besitzt,
+* ob Daten im watchReceiver eingegangen sind **und diese Visualisieren**
+* welche Aktionen im aktuellen Zustand zur Verfügung stehen,
+* und ob diese Daten ins IS-H geladen wurden.
 
-## Überblick
+<img width="1000" height="850" alt="Screenshot 2026-09-02 at 15 28 18" src="https://github.com/user-attachments/assets/a821c15c-5b0b-4373-9801-576f5165c5ec" />
 
-![Placeholder: Screenshot der Detailansicht eines Erfassungszeitraums mit nummerierten Informationsbereichen](images/questionnaire-detail-overview.png)
+> Ansicht einer vom Benutzer beendeten Umfrage 
 
-Die Detailansicht gibt Ihnen einen umfassenden Überblick über einen Erfassungszeitraum und dessen Datenerfassungsprozess.
+## Zusammenfassung und Status
 
-**Inhalte:**
-1. [Identifikation und Status](#identifikation-und-status)
-2. [Patient und ClinicalWear-Uhr](#patient-und-clinicalwear-uhr)
-3. [Zeitraum](#zeitraum)
-4. [Polling-Job & Synchronisation](#polling-job--synchronisation)
-5. [Empfangene Daten](#empfangene-daten)
-6. [Verfügbare Aktionen](#verfügbare-aktionen)
+Im oberen Bereich finden Sie die wichtigsten Angaben zum Erfassungszeitraum.
 
----
+Dazu gehören insbesondere:
 
-## Identifikation und Status
-
-Am Anfang der Detailansicht finden Sie eine Übersichtskarte mit den wesentlichen Identifikationsmerkmalen.
-
-### UUID
-
-Die **UUID** ist die eindeutige Identifikationsnummer des Erfassungszeitraums im gesamten System. Sie können diese UUID anklicken, um sie in die Zwischenablage zu kopieren.
+* aktueller Status,
+* zugeordnete ClinicalWear-Uhr,
+* Kennung beziehungsweise UUID und
+* Zeitpunkt der letzten Aktualisierung.
 
 ### Status
 
-Der **Status** zeigt den aktuellen lokalen Zustand des Erfassungszeitraums an. Die genaue Bedeutung aller Statuswerte finden Sie unter [Statusanzeigen und Badges](Statusanzeigen-und-Badges.md).
+Der Status zeigt, in welchem Zustand sich der Erfassungszeitraum aktuell im watchReceiver befindet.
 
-Häufige Statuswerte sind:
-- **PENDING**: Der Erfassungszeitraum wurde erstellt, aber noch nicht auf das Gerät übertragen
-- **ACTIVE**: Der Erfassungszeitraum ist aktiv und sammelt Daten
-- **LOCKED**: Der Erfassungszeitraum ist gesperrt und akzeptiert keine neuen Daten
-- **COMPLETED**: Die Datenerfassung ist abgeschlossen
-- **DELETED**: Der Erfassungszeitraum wurde gelöscht
+Mögliche Anzeigen sind beispielsweise:
 
-### Datenerfassungsgerät
+* **Ausstehend**
+* **Aktiv**
+* **Gesperrt**
 
-Das **Datenerfassungsgerät** zeigt, welche ClinicalWear-Uhr diesem Erfassungszeitraum zugeordnet ist. Hier wird der Geräte-Benutzername angezeigt (z. B. der Uhr-Identifikator).
+Abhängig vom Status können unterschiedliche Aktionen verfügbar oder deaktiviert sein.
 
-### Zuletzt aktualisiert
+Die genaue Bedeutung aller Statusanzeigen finden Sie unter [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]]
 
-Das Feld **Zuletzt aktualisiert** zeigt den Zeitstempel der letzten Änderung an diesem Erfassungszeitraum an.
+### UUID
 
----
+Die UUID ist eine eindeutige Kennung des Erfassungszeitraums.
 
-## Patient und ClinicalWear-Uhr
+Sie kann beispielsweise für die eindeutige Zuordnung bei Rückfragen oder bei der Fehlersuche hilfreich sein. Wenn neben der UUID ein Kopiersymbol angezeigt wird, kann sie darüber in die Zwischenablage übernommen werden.
 
-Die Patientensection enthält alle Informationen zur Person, deren Daten erfasst werden.
+Für die normale Bedienung müssen Sie sich die UUID nicht merken.
 
-### Patient-Identifikation
+## Automatische Datenabfrage
 
-- **UUID**: Eindeutige Identifikationsnummer des Patienten im System (kopierbar)
-- **Vorname**: Der Vorname des Patienten
-- **Nachname**: Der Nachname des Patienten
+Während eines laufenden Erfassungszeitraums fragt der watchReceiver regelmäßig neue Informationen und Daten über das angebundene Remote-System ab.
 
-### Patienten-Bezugsdaten
+Im Frontend kann dieser Bereich als **Polling** beziehungsweise **Polling-Job** bezeichnet werden.
 
-- **Fallnummer**: Eindeutige Referenznummer für den Behandlungsfall (kopierbar, falls vorhanden)
-- **Patienten-ID**: Eindeutige Patientenkennung im klinischen System (kopierbar, falls vorhanden)
+Für die normale Bedienung müssen Sie die technische Funktionsweise nicht kennen.
 
----
+Wichtig ist vor allem zu erkennen:
 
-## Zeitraum
+* ob die automatische Abfrage weiterhin vorgesehen ist,
+* wann zuletzt eine Abfrage durchgeführt wurde,
+* ob dabei wiederholt Fehler aufgetreten sind und
+* ob eine weitere Abfrage geplant ist.
 
-Die Zeitraumsection definiert das Datenerfassungsfenster.
+<img width="937" height="304" alt="Screenshot 2026-09-02 at 15 31 28" src="https://github.com/user-attachments/assets/6e59ca0e-5933-42f3-b9d9-0c63de7d6435" />
 
-- **Startzeit**: Der Zeitpunkt, ab dem der Erfassungszeitraum aktiv wurde oder werden soll
-- **Endzeit**: Der Zeitpunkt, an dem die Datenerfassung endet oder endete
+> Ansicht eines aktiven Jobs
 
-> **Info**: Der Erfassungszeitraum wird in der Regel nicht länger als 7 Tage nach dem Startzeitpunkt verlängert. Weitere Informationen finden Sie unter [Erfassungszeitraum verlängern](Erfassungszeitraum-Aktionen.md#erfassungszeitraum-verlängern).
+### Anzahl der Abfragen
 
----
+Die Anzeige zur Anzahl der Läufe zeigt, wie oft die automatische Datenabfrage bereits ausgeführt wurde.
 
-## Polling-Job & Synchronisation
+Eine hohe Anzahl ist für sich genommen kein Fehler.
 
-Der **Polling-Job** ist der zentrale Mechanismus zur automatischen Datenabfrage von der ClinicalWear-Uhr. Dieser Bereich zeigt den Status und die Historie der Datenabfrageversuche.
+### Aufeinanderfolgende Fehler
 
-### Polling-Job-Status
+Diese Anzeige zeigt, ob mehrere Abfragen hintereinander nicht erfolgreich waren.
 
-Der Status zeigt den aktuellen Zustand des Polling-Jobs an:
+Ein einzelner Fehler muss nicht automatisch bedeuten, dass ein Eingreifen erforderlich ist. Wiederholen sich Fehler jedoch dauerhaft und gehen keine neuen Daten mehr ein, beachten Sie die Hinweise unter [[29 - Fehler und Problemlösung|29-Fehler-und-Problemloesung]]
 
-- **Aktiv**: Der Polling-Job läuft gerade oder wird regelmäßig ausgeführt
-- **Geplant**: Der nächste Polling-Versuch ist geplant
-- **Warte auf Wiederholung**: Nach einem fehlgeschlagenen Versuch wartet das System vor dem nächsten Versuch
-- **Abgeschlossen**: Der Polling-Job hat seine Arbeit beendet
-- **Fehlgeschlagen (dauerhaft)**: Der Polling-Job ist mit einem nicht behebbaren Fehler gestoppt
+### Zeitangaben
 
-Detaillierte Erklärungen zu allen Polling-Status-Werten finden Sie unter [Statusanzeigen und Badges](Statusanzeigen-und-Badges.md#polling-status).
+Je nach Zustand können beispielsweise folgende Zeitpunkte angezeigt werden:
 
-### Polling-Statistiken
+* nächste geplante Abfrage,
+* zuletzt gestartete Abfrage,
+* zuletzt abgeschlossene Abfrage und
+* letzter fehlgeschlagener Versuch.
 
-- **Anzahl Läufe**: Die Gesamtanzahl der Polling-Versuche für diesen Erfassungszeitraum
-- **Aufeinanderfolgende Fehler**: Die Anzahl der hintereinander fehlgeschlagenen Polling-Versuche. Wenn dieser Wert größer als 0 ist, deutet dies auf ein Problem hin, das Aufmerksamkeit erfordert
+Diese Angaben helfen dabei einzuschätzen, ob die automatische Aktualisierung weiterhin stattfindet.
 
-### Polling-Zeitstempel
+### Abgeschlossene automatische Datenabfrage
 
-- **Nächste Abfrage um**: Der geplante Zeitpunkt des nächsten Polling-Versuchs
-- **Zuletzt gestartet**: Der Zeitpunkt, zu dem der letzte Polling-Versuch begonnen hat
-- **Zuletzt abgeschlossen**: Der Zeitpunkt, zu dem der letzte erfolgreiche Polling-Versuch endete
+Wenn der Erfassungszeitraum beendet wurde, kann auch die automatische Datenabfrage einen abgeschlossenen Zustand erreichen.
 
-### Fehlerinformationen
+Das ist nicht automatisch ein Fehler.
 
-Wenn der Polling-Job einen Fehler verursacht hat:
+Der Status der automatischen Datenabfrage und der Status des Erfassungszeitraums sind zwei unterschiedliche Anzeigen.
 
-- **Zuletzt fehlgeschlagen**: Der Zeitpunkt des letzten fehlgeschlagenen Polling-Versuchs
-- **Fehlercode**: Ein technischer Code, der die Art des Fehlers beschreibt
-- **Fehlermeldung**: Eine ausführliche Beschreibung des aufgetretenen Fehlers
-
-### Kein Polling-Job
-
-Wenn noch kein Polling-Job für diesen Erfassungszeitraum existiert, wird stattdessen eine Meldung angezeigt. Dies ist normal für neu erstellte Erfassungszeiträume.
-
----
+Weitere Informationen finden Sie unter [Statusanzeigen und Badges](25-Statusanzeigen-und-Badges.md).
 
 ## Empfangene Daten
 
-Die **Datenpunkttabelle** zeigt alle von der ClinicalWear-Uhr empfangenen Datenpakete.
+Im Bereich der empfangenen Daten sehen Sie, welche Datenpakete für diesen Erfassungszeitraum im watchReceiver eingegangen sind.
 
-### Datenpunktspalten
+<img width="1000" height="310" alt="Screenshot 2026-09-02 at 15 33 31" src="https://github.com/user-attachments/assets/ee4e44dd-38b1-453b-8366-522d3bc5180b" />
 
-| Spalte | Beschreibung |
-|--------|-------------|
-| **Status** | Der aktuelle Verarbeitungsstatus des Datenpunkts (siehe [Status-Werte](#datenpunkt-status-werte)) |
-| **Payload-Schema** | Der Datentyp, den dieser Datenpunkt enthält (z. B. `wear_os_clinical_data_batch` für Wear-OS-Gesundheitsdaten) |
-| **Erstellt** | Der Zeitpunkt, an dem dieser Datenpunkt auf der Uhr erstellt wurde |
-| **Aktualisiert** | Der Zeitpunkt der letzten Änderung an diesem Datenpunkt |
-| **Fehlercode** | Falls vorhanden: Ein Code, der anzeigt, welcher Fehler bei der Verarbeitung aufgetreten ist |
+> Liste empfangener Datenpunkte
 
-### Datenpunkt-Status-Werte
+Je nach aktueller Oberfläche werden beispielsweise angezeigt:
 
-Die genaue Bedeutung aller Status-Werte finden Sie unter [Statusanzeigen und Badges - Datenpunkt-Status](Statusanzeigen-und-Badges.md#datenpunkt-status).
+* Status des Datenpunkts,
+* Zeitpunkt des Eingangs beziehungsweise der Verarbeitung,
+* Zeitpunkt der letzten Aktualisierung und
+* gegebenenfalls Hinweise auf einen Verarbeitungsfehler.
 
-Häufige Status:
-- **Wird geladen**: Der Datenpunkt wird gerade von der Uhr abgerufen
-- **Wird entschlüsselt**: Der Datenpunkt wird nach dem Erhalt entschlüsselt
-- **Ausstehend**: Der Datenpunkt wartet auf Verarbeitung
-- **Verarbeitet**: Der Datenpunkt wurde lokal verarbeitet
-- **Übertragen**: Der Datenpunkt wurde erfolgreich ins System hochgeladen
-- **Abruf fehlgeschlagen**: Der Datenpunkt konnte nicht von der Uhr abgerufen werden
-- **Entschlüsselung fehlgeschlagen**: Der Datenpunkt konnte nicht entschlüsselt werden
+### Status eines Datenpunkts
 
-### Datenpunkt-Details
+Auch einzelne Datenpunkte können einen eigenen Status besitzen.
 
-Klicken Sie auf einen Datenpunkt in der Tabelle, um die detaillierten Daten anzuzeigen:
+Dieser Status ist **nicht** mit dem Status des gesamten Erfassungszeitraums gleichzusetzen.
 
-- Rohe Daten (im JSON-Format)
-- Spezifische Messwerte (z. B. Herzfrequenz, Schritte, Blutsauerstoff, Hauttemperatur)
-- Metadaten wie Batch-ID, lokale ID und Zeitstempel
+Er beschreibt vielmehr, wie weit die Verarbeitung beziehungsweise Weitergabe dieses einzelnen Datenpunkts fortgeschritten ist.
 
-### Daten visualisieren
+Beispiele können sein:
 
-Mit dem Button **Daten visualisieren** können Sie alle verfügbaren Messwerte grafisch darstellen:
+* Datenpunkt wartet auf weitere Verarbeitung,
+* Datenpunkt wurde erfolgreich verarbeitet,
+* Datenpunkt wurde erfolgreich weitergegeben oder
+* bei der Verarbeitung ist ein Fehler aufgetreten.
 
-- Herzfrequenzkurven
-- Tägliche und stundenweise Schritte
-- Blutsauerstoff-Messwerte
-- Hauttemperatur-Verlauf
+Die genaue Bedeutung der sichtbaren Datenpunkt-Statuswerte wird unter [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]] beschrieben.
 
----
+### Technische Details
 
-## Verfügbare Aktionen
+Beim Öffnen eines einzelnen Datenpunkts können die enthaltenen Daten einer Übertragung angezeigt werden.
 
-Die Aktionssection enthält die wichtigsten Funktionen zur Verwaltung des Erfassungszeitraums.
+<img width="1000" height="310" alt="Screenshot 2026-09-02 at 15 33 31 copy" src="https://github.com/user-attachments/assets/f4455f8a-8a51-4969-b5f7-dc25c8620c59" />
 
-> **Detaillierte Anleitungen**: Die genaue Bedienung jeder Aktion finden Sie auf der Seite [Erfassungszeitraum-Aktionen](Erfassungszeitraum-Aktionen.md).
 
-### Hauptaktionen
+## Messdaten visualisieren
 
-- **Auf Remote übertragen**: Sendet den Erfassungszeitraum zum konfigurierten Gerät/zur Middleware
-- **Hochladen in EDC**: Überträgt die erfassten Daten direkt ins externe Datenerfassungssystem
-- **Dauer verlängern**: Verlängert das Enddatum des Erfassungszeitraums
-- **Remote deaktivieren**: Stoppt die Datenerfassung auf dem Gerät (nicht rückgängig zu machen)
-- **Lokal sperren**: Sperrt den Erfassungszeitraum lokal (nur vor dem Übertragen möglich)
-- **Lokal löschen**: Markiert den Erfassungszeitraum als gelöscht (nur nach Sperrung möglich)
+Über die Funktion **„Daten visualisieren“** können die für den Erfassungszeitraum vorhandenen Messdaten grafisch dargestellt werden.
 
-### Synchronisationsaktionen
+Abhängig von den tatsächlich vorhandenen Messdaten werden dort folgende Bereiche dargestellt:
 
-- **Daten synchronisieren**: Manueller Abruf von Daten von der Uhr
-- **Automatisches Polling jetzt ausführen**: Startet einen sofortigen manuellen Polling-Versuch (neben dem automatischen Polling-Schedule)
+* Herzfrequenz (kontinuierlich)
 
-Welche Aktionen verfügbar sind, hängt vom aktuellen Status des Erfassungszeitraums ab. Einige Aktionen sind nur in bestimmten Zuständen aktiviert.
+<img width="1000" height="320" alt="Screenshot 2026-09-02 at 15 38 27" src="https://github.com/user-attachments/assets/a2bff875-0cc5-4892-a4e3-3c5d960630ad" />
 
----
 
-## Verwandte Seiten
+* Schritte,
 
-- [Statusanzeigen und Badges](Statusanzeigen-und-Badges.md) — Erklärung aller Status-Werte und visuellen Indikatoren
-- [Erfassungszeitraum-Aktionen](Erfassungszeitraum-Aktionen.md) — Detaillierte Anleitungen für alle Aktionsbuttons
-- [Einen Erfassungszeitraum anlegen](Einen-Erfassungszeitraum-anlegen.md) — Wie man einen neuen Erfassungszeitraum erstellt
-- [Patientenansicht](Patientenansicht.md) — Übersicht über Patientendaten
+<img width="1000" height="320" alt="Screenshot 2026-09-02 at 15 39 47" src="https://github.com/user-attachments/assets/0e1da011-56e1-49c2-8e1b-eb147aa26ac3" />
+
+
+* Sauerstoffsättigung (SpO₂)
+
+<img width="1000" height="320" alt="Screenshot 2026-09-02 at 15 40 31" src="https://github.com/user-attachments/assets/1ef62a1d-bfe9-499c-8e4f-e7ee22cfad34" />
+
+
+* Hauttemperatur
+
+<img width="1000" height="320" alt="Screenshot 2026-09-02 at 15 41 11" src="https://github.com/user-attachments/assets/3d20df1a-b61b-44c2-95a7-fc9cf12cf1ab" />
+
+Die Visualisierung hilft dabei, die eingegangenen Daten über den zeitlichen Verlauf zu betrachten.
+
+Fehlen einzelne Messarten, bedeutet dies nicht automatisch, dass die gesamte Datenerfassung fehlgeschlagen ist. Nicht jede Messart muss zu jedem Zeitpunkt einen Messwert besitzen.
+
+## Aktionen
+
+Im Bereich **Aktionen** finden Sie die Funktionen, die im aktuellen Zustand des Erfassungszeitraums zur Verfügung stehen.
+
+Dazu können beispielsweise gehören:
+
+* **Auf Remote übertragen**
+* **Dauer verlängern**
+* **Daten synchronisieren**
+* **Hochladen in EDC**
+* **Remote deaktivieren**
+* **Lokal sperren**
+* **Lokal löschen**
+
+Nicht jede Aktion ist in jedem Zustand möglich. Eine Schaltfläche kann deshalb sichtbar, aber deaktiviert sein.
+
+**Wichtig:** Ähnlich klingende Aktionen können unterschiedliche Auswirkungen haben.
+
+Insbesondere sind:
+
+* **Auf Remote übertragen**
+* **Hochladen in EDC**
+* **Remote deaktivieren**
+* **Lokal sperren**
+
+unterschiedliche Vorgänge.
+
+Die genaue Bedeutung, die Voraussetzungen und die Folgen jeder Aktion werden unter [[24 - Aktionen eines Erfassungszeitraums|24-Aktionen-eines-Erfassungszeitraums]] beschrieben.
+
+## Was sollte ich auf dieser Seite normalerweise prüfen?
+
+Für die tägliche Arbeit reichen häufig wenige Kontrollen:
+
+1. **Ist der richtige Patient angezeigt?**
+2. **Ist die richtige ClinicalWear-Uhr zugeordnet?**
+3. **Stimmen Beginn und Ende des Erfassungszeitraums?**
+4. **Welchen Status besitzt der Erfassungszeitraum?**
+5. **Sind Daten eingegangen?**
+6. **Gibt es wiederholte Fehler bei der Datenaktualisierung?**
+
+Technische Kennungen und Detailinformationen benötigen Sie normalerweise nur bei einer gezielten Fehlersuche.
+
+## Weitere Informationen
+
+* [[24 - Aktionen eines Erfassungszeitraums|24-Aktionen-eines-Erfassungszeitraums]]
+* [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]]
+* [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]]
+* [[21 - Patientenansicht|21-Patientenansicht]]
+* [[29 - Fehler und Problemlösung|29-Fehler-und-Problemloesung]]
