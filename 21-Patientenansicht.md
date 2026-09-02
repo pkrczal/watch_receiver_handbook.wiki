@@ -162,7 +162,7 @@ Achten Sie insbesondere auf:
 * **Letzte PMS-Aktualisierung**
 * **PMS gültig bis**
 
-Wenn die Anwendung darauf hinweist, dass die Daten nicht mehr ausreichend aktuell sind, kann der Patient neu über die Fallnummer registriert werden [[20 - Dashboard|20-Dashboard]]
+Wenn die Anwendung darauf hinweist, dass die Daten nicht mehr ausreichend aktuell sind, kann der Patient neu über die Fallnummer registriert werden [[20 - Dashboard|20-Dashboard]] oder direkt über die Patientenliste "Patient registrieren / öffnen"
 
 ## Daten manuell aktualisieren
 
