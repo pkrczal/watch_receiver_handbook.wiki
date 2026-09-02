@@ -4,6 +4,20 @@ Diese Seite hilft Ihnen, häufige Probleme zu beheben, wenn Sie den watchReceive
 
 ---
 
+## 🚫 BadGateway
+**Bedeutung**  
+Die watchReceiver Anwendung ist nicht erreichbar.
+
+**Was sieht der Benutzer?**  
+<img width="1000" height="350" alt="Screenshot 2026-09-02 at 17 02 17" src="https://github.com/user-attachments/assets/78c2db27-4b0e-469a-9bed-fa5b5736138e" />
+
+> **Wichtig:** Diese Meldung kann an vielen Stellen auftauchen, bedeutet aber immer, dass die watchReceievr Anwendung nicht erreichbar ist
+
+**Was kann ich tun?**
+1. Wenn das Problem nicht nach wenigen Minuten verschwindet wenden Sie sich an den Support.
+
+---
+
 ## 🔐 Authentifizierung und Anmelden
 
 ### Ich sehe die Meldung „Authentifizierung fehlgeschlagen"
@@ -38,6 +52,7 @@ Ihre Anmeldung ist nicht mehr gültig. Sie müssen sich neu anmelden.
 2. Sie werden automatisch zur Anmelde-Seite weitergeleitet
 3. Melden Sie sich mit Ihrem API-Schlüssel an
 4. Versuchen Sie Ihre Aktion erneut
+5. ODER Schließen Sie das Fenster und öffnen es erneut
 
 **Wenn das Problem bestehen bleibt**  
 Dies ist normalerweise kein Fehler. Sitzungen laufen nach einer bestimmten Inaktivitätsdauer ab. Wenn Sie sich gerade angemeldet haben und die Meldung sofort wieder erscheint, kontaktieren Sie den Support.
@@ -58,51 +73,12 @@ Die Fall-ID (Patient ID) existiert nicht im entfernten System oder ist ungültig
 1. Überprüfen Sie die **Fall-ID auf Tippfehler**
    - Achten Sie auf Großbuchstaben und Zahlen
    - Vergleichen Sie mit der Quelle (z. B. Patientenakte)
-2. Vergewissern Sie sich, dass der Patient im System **registriert** ist
-3. Falls es ein neuer Patient ist, stellen Sie sicher, dass er zunächst im **entfernten System** registriert wurde
+   - Warten Sie einige Minuten und versuchen er erneut
+2. Vergewissern Sie sich, dass die Fallnummer nicht abgelaufen ist 
+
 
 **Wenn das Problem bestehen bleibt**  
 - Überprüfen Sie, dass Sie die richtige Fall-ID haben
-- Kontaktieren Sie die Person, die für die Patientenverwaltung verantwortlich ist
-
----
-
-### Ich sehe die Meldung „Die Patientendaten sind derzeit nicht verfügbar"
-
-**Was sieht der Benutzer?**  
-Diese Meldung erscheint beim Versuch, Patientendaten zu laden oder einen Erfassungszeitraum zu erstellen.
-
-**Bedeutung**  
-Das entfernte System (Clinical Exchange/URZ) kann die Patientendaten momentan nicht bereitstellen.
-
-**Was kann ich tun?**
-1. **Warten Sie kurz** und versuchen Sie es erneut
-2. Überprüfen Sie den Status des entfernten Systems (siehe [Das entfernte System ist nicht erreichbar](#das-entfernte-system-ist-nicht-erreichbar))
-3. Falls der Status online ist:
-   - Laden Sie die Seite neu
-   - Versuchen Sie es mit einem anderen Patienten, um zu prüfen, ob das Problem systemweit besteht
-
-**Wenn das Problem bestehen bleibt**  
-- Der Service ist möglicherweise überlastet oder temporär gewartet
-- Kontaktieren Sie den Administrator des entfernten Systems
-
----
-
-### Ich sehe die Meldung „Der Patient konnte nicht registriert werden"
-
-**Was sieht der Benutzer?**  
-Diese Meldung erscheint, wenn Sie versuchen, einen neuen Patienten zu registrieren.
-
-**Bedeutung**  
-Die Registrierung ist aus verschiedenen Gründen fehlgeschlagen (z. B. Validierungsfehler oder Datenbankprobleme).
-
-**Was kann ich tun?**
-1. Überprüfen Sie die **Eingabedaten** auf Vollständigkeit und Korrektheit
-2. Versuchen Sie den Registrierungsprozess **erneut**
-3. Prüfen Sie, dass der Patient **nicht bereits registriert** ist (versuchen Sie ihn zu suchen)
-
-**Wenn das Problem bestehen bleibt**  
-Kontaktieren Sie den Support und teilen Sie die Fall-ID des Patienten mit.
 
 ---
 
@@ -287,21 +263,6 @@ Die Anwendung kann sich nicht mit dem entfernten System (Clinical Exchange) verb
 
 ---
 
-### Ich sehe die Meldung „Der Status von Clinical Exchange wurde noch nicht festgestellt"
-
-**Was sieht der Benutzer?**  
-Im Dashboard erscheint „**URZ-Status: unbekannt**" oder eine ähnliche Meldung.
-
-**Bedeutung**  
-Die Anwendung konnte bisher nicht prüfen, ob das entfernte System erreichbar ist. Dies ist normal beim ersten Start.
-
-**Was kann ich tun?**
-1. **Warten Sie kurz** — die Statusprüfung erfolgt automatisch nach wenigen Sekunden
-2. **Laden Sie die Seite neu** (F5)
-3. Wenn der Status sehr lange unbekannt bleibt, siehe [Das entfernte System ist nicht erreichbar](#das-entfernte-system-ist-nicht-erreichbar)
-
----
-
 ## 📊 Daten und Visualisierung
 
 ### Es werden noch keine Daten angezeigt
@@ -341,28 +302,6 @@ Einige Messdaten konnten nicht visualisiert werden. Dies kann verschiedene Grün
 
 **Wenn viele Daten übersprungen werden:**
 Kontaktieren Sie den Support.
-
----
-
-## 📁 Formularvalidierung
-
-### Ich sehe die Meldung „Ein neues Enddatum ist erforderlich" oder ähnliche Validierungsfehler
-
-**Was sieht der Benutzer?**  
-Beim Ausfüllen eines Formulars (z. B. Erfassungszeitraum erstellen/verlängern) erscheint eine Fehlermeldung neben einem Feld.
-
-**Bedeutung**  
-Das Feld wurde nicht korrekt ausgefüllt.
-
-**Was kann ich tun?**
-
-| Meldung | Lösung |
-|---------|--------|
-| Ein Feld ist erforderlich | Füllen Sie das Feld aus |
-| Das ausgewählte Enddatum ist ungültig | Wählen Sie ein gültiges Datum/Datum+Uhrzeit |
-| Bitte wählen Sie eine gültige Uhrzeit | Überprüfen Sie, dass die Uhrzeit zwischen 00:00 und 23:59 liegt |
-| Ein neues Enddatum muss nach dem aktuellen Enddatum liegen | Wählen Sie ein späteres Datum |
-| Der Erfassungszeitraum darf nicht über sieben Tage nach seiner Erstellung verlängert werden | Das Maximal-Datum ist bereits erreicht |
 
 ---
 
@@ -434,15 +373,3 @@ Um das Problem schneller zu beheben, teilen Sie mit:
 - **Schritte, die Sie bereits versucht haben**
 
 ---
-
-## 📞 Support und Hilfe
-
-Für weitere Fragen oder Unterstützung:
-
-🔗 **Dokumentation:** Siehe die offizielle Dokumentation der Anwendung  
-📧 **E-Mail:** Kontaktieren Sie Ihren Administrator oder das Support-Team  
-☎️ **Telefon:** Falls vorhanden, nutzen Sie die Telefon-Hotline  
-
----
-
-**Zuletzt aktualisiert:** 2024-09-01
