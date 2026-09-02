@@ -10,7 +10,7 @@ Nach erfolgreicher Aktivierung eines Erfassungszeitraums stehen in der aktuellen
 
 ### WatchFace
 
-Auf dem WatchFace wird der Norname (VN) und Nachname (NN) des Patienten angezeigt: (**dies kann mehrere Minuten dauern**)
+Auf dem WatchFace wird der Norname (VN) und Nachname (NN) des Patienten angezeigt (**dies kann mehrere Minuten dauern**) sowie der **Name** des Gerätes (Uhr-1 / Uhr-2)
 
 
 <img width="600" height="850" alt="IMG_5616" src="https://github.com/user-attachments/assets/803a785c-be05-4f23-8953-a782870ab3b4" />
