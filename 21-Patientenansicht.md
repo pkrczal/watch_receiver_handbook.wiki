@@ -1,156 +1,180 @@
 # Patientenansicht
 
+Die Patientenansicht zeigt die wichtigsten Informationen zu einem Patienten und die zugehörigen Erfassungszeiträume.
+
+Von hier aus können Sie einen bestehenden Erfassungszeitraum öffnen oder – sofern dies aktuell möglich ist – einen neuen Erfassungszeitraum anlegen.
+
+<img width="1000" height="900" alt="Screenshot 2026-09-02 at 11 28 39" src="https://github.com/user-attachments/assets/302f81d4-303e-475a-b4a6-a6ba2e3dbcd1" />
+
+> Patientenübersicht, ohne aktiven Erfassungszeitraum
+
+## Patientenansicht öffnen
+
+Öffnen Sie zunächst die **Patientenliste** des watchReceivers.
+
+1. Wählen Sie in der Seitenleiste den Bereich für Patienten.
+
+<img width="237" height="206" alt="Screenshot 2026-09-02 at 11 32 35" src="https://github.com/user-attachments/assets/26dfc261-2555-45e2-b366-fd174b2bbcc5" />
+
+> Schnellauswahl über Seitenleiste
+
+**ODER** direkt von dem Dashboard [[20 - Dashboard|20-Dashboard]] über Schaltfläche "+ Neuer Patient"
+
+<img width="1226" height="115" alt="Screenshot 2026-09-02 at 11 34 56" src="https://github.com/user-attachments/assets/34b244e9-3cdc-42a3-9886-70219c6743d6" />
+
+> Schnellauswahl über Dashboard
+
+**ODER** über die Schnellauswahl einer Uhr auf dem Dashboard [[20 - Dashboard|20-Dashboard]], bei der keine Erfassung aktiv ist
+
+<img width="390" height="257" alt="Screenshot 2026-09-02 at 11 38 58" src="https://github.com/user-attachments/assets/3fa54b5b-8ba2-492e-82b6-f24b474e7908" />
+
+> Schnellauswahl für UHr ohne Erfassungszeitraum
+
+2. Suchen Sie den gewünschten Patienten.
+
+<img width="1244" height="424" alt="Screenshot 2026-09-02 at 11 43 38" src="https://github.com/user-attachments/assets/81e28b56-55f2-473d-8bba-15ca3b7e7456" />
+
+> Suche über Fallnummer / Nachname
+
+3. Öffnen Sie den entsprechenden Eintrag.
+
+<img width="1196" height="367" alt="Screenshot 2026-09-02 at 11 45 37" src="https://github.com/user-attachments/assets/30892e45-bfac-4f33-ad91-3e1e269f4892" />
+
+> Auswahlmöglichkeiten des Gefundenen Eintrags
+
+Anschließend wird die Detailansicht des Patienten angezeigt.
+
 ## Patienteninformationen
 
-Die **Patientenansicht** zeigt alle relevanten Informationen zu einem einzelnen Patienten an und ermöglicht die Verwaltung seiner Erfassungszeiträume.
+Im oberen Bereich sehen Sie die im watchReceiver hinterlegten Informationen zum Patienten.
 
-### Öffnen der Patientenansicht
+Dazu gehören:
 
-Um die Patientenansicht zu öffnen, gehen Sie folgendermaßen vor:
+| Angabe                        | Bedeutung                                                                |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| **Vorname und Nachname**      | Name des Patienten                                                       |
+| **Geburtsdatum**              | Geburtsdatum des Patienten                                               |
+| **Fallnummer**                | Kennung des zugehörigen klinischen Falls                                 |
+| **Patienten-ID**              | Weitere Kennung des Patienten                                            |
+| **Patientenstatus**           | Aktueller Zustand des Patienten im watchReceiver                         |
+| **PMS-Aktualität**            | Information darüber, wie aktuell die übernommenen Patientendaten sind    |
+| **Letzte PMS-Aktualisierung** | Zeitpunkt der letzten Aktualisierung der Patientendaten                  |
+| **PMS gültig bis**            | Zeitpunkt, bis zu dem die vorliegenden Patientendaten als aktuell gelten |
 
-1. Navigieren Sie zur **Patientenliste** über das Navigationsmenü
-2. Klicken Sie auf einen Patienten in der Liste, um dessen **Details** zu öffnen
-3. Die Patientenansicht wird angezeigt und zeigt alle Informationen und Erfassungszeiträume für diesen Patienten
+Zusätzlich können technische Identifikationsmerkmale wie eine interne ID oder UUID angezeigt werden. Für den normalen Arbeitsablauf sind diese in der Regel weniger wichtig als Name, Geburtsdatum und Fallnummer.
 
-### Sichtbare Stammdaten
+<img width="1000" height="300" alt="Screenshot 2026-09-02 at 14 17 45" src="https://github.com/user-attachments/assets/f9a8479a-1b81-4c16-a97b-3814aeb4caea" />
 
-Die Patientenansicht zeigt folgende Stammdaten des Patienten:
+> Stammdaten im Detail 
 
-| Feld | Bedeutung |
-|------|-----------|
-| **ID** | Eindeutige Patienten-ID im System |
-| **UUID** | Universally Unique Identifier des Patienten (kann kopiert werden) |
-| **Patientenstatus** | Aktueller Status des Patienten (angezeigt als farbiges Badge) |
-| **Vorname** | Vorname des Patienten |
-| **Nachname** | Nachname des Patienten |
-| **Fallnummer** | Eindeutige Fallnummer für die medizinische Fallverwaltung |
-| **Patienten-ID** | Weitere Identifikationsnummer des Patienten |
-| **Geburtsdatum** | Geburtsdatum des Patienten |
-| **PMS-Aktualität** | Status der Daten im Praxis-Management-System (aktuell oder Aktualisierung erforderlich) |
-| **Letzte PMS-Aktualisierung** | Zeitstempel der letzten Synchronisation mit dem PMS |
-| **PMS gültig bis** | Ablaufdatum der gültigen PMS-Daten |
+## Fallnummer
 
-### Fallnummer – Bedeutung und Verwendung
+Die **Fallnummer** dient dazu, den zugehörigen klinischen Fall zu identifizieren (analog zur IS-H Fallnummer) und die passenden Patientendaten abzurufen.
 
-Die **Fallnummer** ist eine eindeutige Kennung, die einen Patientenfall im System identifiziert. Sie wird verwendet für:
+Achten Sie insbesondere beim Anlegen eines Patienten darauf, die richtige Fallnummer zu verwenden (Mit Patientenetikett abgleichen!)
 
-- **Eindeutige Zuordnung**: Die Fallnummer verknüpft einen Patienten mit seinem spezifischen Fall im Praxis-Management-System (PMS)
-- **Datensynchronisation**: Die Fallnummer ist erforderlich, um Patientendaten vom PMS abzurufen und zu aktualisieren
-- **Registrierung**: Beim Registrieren eines Patienten ist die Fallnummer erforderlich, um die Patientendaten vom PMS zu laden
+Nach dem Laden der Patientendaten sollten Sie prüfen, ob die angezeigten Angaben zum gewünschten Patienten gehören.
 
-> **Hinweis**: Falls eine Fallnummer nicht korrekt erkannt wird, warten Sie ca. 1 Minute und versuchen Sie erneut. Der Kommunikationsserver verarbeitet Anfragen sequenziell.
+**Wichtig:** Die Fallnummer und die Patienten-ID sind unterschiedliche Kennungen.
 
----
+Weitere Informationen finden Sie unter [[02 - Begriffe und Orientierung|02-Begriffe-und-Orientierung]]
 
-## Erfassungszeiträume des Patienten
+## Aktueller Erfassungszeitraum
 
-Ein **Erfassungszeitraum** ist eine zeitlich begrenzte Periode, in der für einen Patienten Daten erfasst werden. Jeder Erfassungszeitraum hat einen definierten Start- und Endzeitpunkt sowie einen Status, der den aktuellen Zustand anzeigt.
+Wenn für den Patienten aktuell ein aktiver Erfassungszeitraum vorhanden ist, wird dies deutlich angezeigt:
 
-### Aktiver Erfassungszeitraum
+<img width="1000" height="550" alt="Screenshot 2026-09-02 at 14 26 32" src="https://github.com/user-attachments/assets/58cdbbfd-4611-4497-8041-bb52f86f19fe" />
 
-Der aktive Erfassungszeitraum wird in einem eigenen Bereich angezeigt und bietet schnellen Zugriff auf die laufende Datenerfassung:
+> Ansicht für Patient, wenn bereits Erfassungszeitraum vorhanden
 
-- **Anzeige**: Der Erfassungszeitraum wird prominent dargestellt mit seiner ID und seinem Status
-- **Start- und Enddatum**: Beide Daten werden angezeigt, um die zeitliche Spanne zu verdeutlichen
-- **Status-Anzeige**: Ein farbiges Badge zeigt den aktuellen Status (z.B. laufend, pausiert)
-- **Aktion**: Ein Button ermöglicht das schnelle Öffnen des Erfassungszeitraums zum Bearbeiten von Daten
+Je nach Ansicht können Sie dort beispielsweise sehen:
 
-**Wenn kein aktiver Erfassungszeitraum vorhanden ist:**
+* den aktuellen Status,
+* Beginn und Ende des Erfassungszeitraums,
+* eine Kennung des Erfassungszeitraums und
+* eine Aktion zum Öffnen der Detailansicht.
 
-- Eine leere Ansicht wird angezeigt mit dem Text "Kein laufender Erfassungszeitraum"
-- Es wird die Möglichkeit angeboten, einen neuen Erfassungszeitraum zu erstellen
-- Ein Button mit dem Label "Erfassungszeitraum erstellen" führt zum Erstellungsdialog
+Der Status zeigt an, in welchem Zustand sich der Erfassungszeitraum aktuell befindet.
 
-### Frühere Erfassungszeiträume
+Die genaue Bedeutung der einzelnen Statusanzeigen wird unter [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]] erläutert.
 
-Frühere (abgeschlossene oder gesperrte) Erfassungszeiträume werden in einer Tabellenansicht angezeigt:
+## Frühere Erfassungszeiträume
 
-| Spalte | Inhalt |
-|--------|--------|
-| **UUID** | Eindeutige Kennung des Erfassungszeitraums |
-| **Status** | Aktueller Status (beendet, gesperrt, etc.) – dargestellt als farbiges Badge |
-| **Startdatum** | Beginn des Erfassungszeitraums |
-| **Enddatum** | Ende des Erfassungszeitraums |
+Unterhalb des aktuellen Erfassungszeitraums werden frühere Erfassungszeiträume des Patienten angezeigt.
 
-**Unterscheidung aktiver und abgeschlossener Erfassungszeiträume:**
+Diese Übersicht hilft dabei, bereits beendete oder nicht mehr aktive Erfassungen nachzuvollziehen und die darin enthaltenen Daten zu sehen.
 
-- **Aktiver Erfassungszeitraum**: Wird in einem separaten, hervorgehobenen Bereich mit der Überschrift "Erfassungszeitraum" angezeigt. Dieser Bereich enthält auch eine Warnung, wenn die Erstellung neuer Erfassungszeiträume gesperrt ist.
-- **Abgeschlossene Erfassungszeiträume**: Werden in der Tabelle "Vorherige Erfassungszeiträume (beendet/gesperrt)" aufgelistet. Ihre Status-Badges zeigen visuell, dass diese Erfassungszeiträume nicht mehr aktiv sind.
+In der Patientenansicht sind dabei folgende Informationen sichtbar:
 
-**Pagination**: Falls mehr als 10 frühere Erfassungszeiträume vorhanden sind, wird eine Seitennummerierung angezeigt, um durch die Seiten zu navigieren.
+* Kennung beziehungsweise UUID,
+* Status,
+* Startzeitpunkt und
+* Endzeitpunkt.
 
----
+Über einen Eintrag können Sie die zugehörige Detailansicht öffnen.
 
-## Einen Erfassungszeitraum öffnen
+<img width="1000" height="280" alt="Screenshot 2026-09-02 at 14 33 35" src="https://github.com/user-attachments/assets/1d9bbe5a-d7a7-4d76-970d-f873baf681cd" />
 
-### Aktiven Erfassungszeitraum öffnen
+> Liste der nicht aktiven Erfassungszeiträume eines Patienten
 
-1. Suchen Sie den Bereich **"Erfassungszeitraum"** in der Patientenansicht
-2. Klicken Sie auf den Button **"Erfassungszeitraum öffnen"**
-3. Der Erfassungszeitraum öffnet sich in der Detailansicht
+### Aktueller und früherer Erfassungszeitraum
 
-### Früheren Erfassungszeitraum öffnen
+Die Patientenansicht unterscheidet zwischen dem aktuell relevanten Erfassungszeitraum und früheren Erfassungen.
 
-1. Scrollen Sie zum Bereich **"Vorherige Erfassungszeiträume (beendet/gesperrt)"**
-2. Klicken Sie auf die gewünschte Zeile in der Tabelle
-3. Der Erfassungszeitraum öffnet sich in der Detailansicht
+Ein früherer Erfassungszeitraum ist nicht automatisch „gelöscht“. Sein genauer Zustand ergibt sich aus dem angezeigten Status.
 
-> **Hinweis**: Frühere Erfassungszeiträume können normalerweise nicht bearbeitet werden, können aber zur Ansicht und Überprüfung der erfassten Daten geöffnet werden.
-
----
+Welche Aktionen bei einem früheren Erfassungszeitraum noch möglich sind, hängt ebenfalls von diesem Status ab.
 
 ## Einen neuen Erfassungszeitraum anlegen
 
-Es gibt zwei Möglichkeiten, einen neuen Erfassungszeitraum anzulegen:
+Die Patientenansicht ist der zentrale Ausgangspunkt, um für einen bereits vorhandenen Patienten einen neuen Erfassungszeitraum anzulegen.
 
-### Aus der Patientenansicht (empfohlen)
+1. Öffnen Sie den gewünschten Patienten.
+2. Prüfen Sie die angezeigten Patientendaten.
+3. Prüfen Sie, ob bereits ein aktueller Erfassungszeitraum vorhanden ist.
+4. Wählen Sie **„Erfassungszeitraum erstellen“**, sofern diese Aktion zur Verfügung steht.
+5. Geben Sie im folgenden Dialog die erforderlichen Angaben ein und wählen Sie die vorgesehene ClinicalWear-Uhr aus.
 
-1. Öffnen Sie die Patientenansicht des gewünschten Patienten
-2. Im Bereich **"Erfassungszeitraum"** wird angezeigt:
-   - "Kein laufender Erfassungszeitraum" (wenn noch keiner aktiv ist)
-   - "Für diesen Patienten kann ein neuer Erfassungszeitraum erstellt werden."
-3. Klicken Sie auf den Button **"Erfassungszeitraum erstellen"**
-4. Der Erstellungsdialog wird geöffnet
+Die vollständige Anleitung finden Sie unter [[22 - Einen Erfassungszeitraum anlegen|22-Einen-Erfassungszeitraum-anlegen]]
 
-### Aus dem Dashboard
+<img width="1000" height="630" alt="Screenshot 2026-09-02 at 14 41 12" src="https://github.com/user-attachments/assets/73190668-c943-4ab4-876a-b13f94ffdb5d" />
 
-1. Navigieren Sie zum **Dashboard**
-2. Klicken Sie auf den Button **"Erfassungszeitraum erstellen"** im Dashboard
-3. Wählen Sie den gewünschten Patienten
-4. Der Erstellungsdialog wird geöffnet
+> Patient ohne aktive Umfrage
 
-**Hinweis zur Erstellung**: Wenn bereits ein nicht gesperrter Erfassungszeitraum für diesen Patienten aktiv ist, wird die Erstellung gesperrt. Es kann immer nur ein aktiver Erfassungszeitraum pro Patient gleichzeitig bestehen. Sie müssen den aktuellen Erfassungszeitraum zunächst beenden, bevor Sie einen neuen anlegen können.
+### Wenn kein neuer Erfassungszeitraum erstellt werden kann
 
----
+Die Erstellung kann abhängig vom aktuellen Zustand des Patienten, bestehender Erfassungszeiträume oder der verfügbaren ClinicalWear-Uhren eingeschränkt sein.
 
-## Screenshots
+Wenn die Schaltfläche nicht zur Verfügung steht oder die Erstellung abgelehnt wird, prüfen Sie zunächst:
 
-### Vollständige Patientenansicht
+* ob bereits ein aktueller Erfassungszeitraum vorhanden ist,
+* ob eine geeignete ClinicalWear-Uhr verfügbar ist und
+* welchen Status die vorhandenen Einträge besitzen.
 
-🖼️ **Bildplatzhalter**: Screenshot einer vollständigen Patientenansicht mit folgenden Elementen:
-- Patienteninformationen (Stammdaten) oben
-- Aktiver Erfassungszeitraum in der Mitte
-- Liste früherer Erfassungszeiträume darunter
-- Anonymisierte Beispieldaten für Demonstration
 
-### Aktiver vs. Abgeschlossener Erfassungszeitraum
+## Datenaktualität prüfen
 
-🖼️ **Bildplatzhalter** (optional): Detailansicht der Unterschiede zwischen:
-- **Aktiver Erfassungszeitraum**: Hervorgehobener Bereich mit Aktionsbutton
-- **Abgeschlossene Erfassungszeiträume**: Tabellarische Auflistung mit unterschiedlicher visueller Gestaltung
+Die Patientenansicht zeigt Informationen dazu, wie aktuell die übernommenen Patientendaten sind.
 
----
+Achten Sie insbesondere auf:
 
-## Hilfreiche Tipps
+* **PMS-Aktualität**
+* **Letzte PMS-Aktualisierung**
+* **PMS gültig bis**
 
-- **Daten aktualisieren**: Klicken Sie auf den Button "Aktualisieren" oben rechts in der Patientenansicht, um die Daten neu zu laden
-- **UUID kopieren**: Die Patienten-UUID kann mit einem Klick auf das Kopiersymbol in die Zwischenablage kopiert werden
-- **PMS-Status überprüfen**: Achten Sie auf die PMS-Aktualität – wenn "Aktualisierung erforderlich" angezeigt wird, können Sie die Daten durch die nächste Synchronisation aktualisieren
-- **Erfassungszeiträume verwalten**: Verwenden Sie die Tabellenansicht, um schnell einen Überblick über alle früheren Erfassungszeiträume zu erhalten
+Wenn die Anwendung darauf hinweist, dass die Daten nicht mehr ausreichend aktuell sind, kann der Patient neu über die Fallnummer registriert werden [[20 - Dashboard|20-Dashboard]]
 
----
+## Daten manuell aktualisieren
 
-**Weitere Informationen:**
-- [Erfassungszeiträume verwalten](Erfassungszeitraum.md)
-- [Patienten registrieren](Patientenregistrierung.md)
-- [Dashboard](Dashboard.md)
+Falls die Patientenansicht eine Schaltfläche **„Aktualisieren“** besitzt, können Sie damit die aktuell angezeigten Informationen neu laden.
+
+## Zusammenfassung
+
+Die Patientenansicht beantwortet vor allem vier Fragen:
+
+1. **Habe ich den richtigen Patienten geöffnet?**
+2. **Ist die Fallnummer aktuell?**
+3. **Gibt es bereits einen aktuellen Erfassungszeitraum?**
+4. **Kann ich einen bestehenden Erfassungszeitraum öffnen oder einen neuen anlegen?**
+
+Für den normalen Arbeitsablauf sind insbesondere **Fallnummer**, **Patientendaten**, **aktueller Erfassungszeitraum** und dessen **Status** relevant.
