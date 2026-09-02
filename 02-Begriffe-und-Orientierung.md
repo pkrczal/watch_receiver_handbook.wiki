@@ -77,35 +77,6 @@ Bei einem Patienten beschreibt der Status, ob dieser im watchReceiver aktuell f�
 
 Welche Aktionen bei einem bestimmten Status möglich sind, wird unter [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]] genauer erklärt.
 
-## Gesperrt
-
-**Gesperrt** bedeutet bei einem Erfassungszeitraum, dass dieser nicht mehr wie ein normal aktiver Erfassungszeitraum weiterbearbeitet werden kann.
-
-Wichtig ist die Unterscheidung zwischen dem **Status „Gesperrt“** und der Aktion **„Lokal sperren“**.
-
-Ein gesperrter Status bedeutet nicht automatisch, dass zuvor ausschließlich die Aktion „Lokal sperren“ ausgeführt wurde. Auch andere Abschlussabläufe können dazu führen, dass ein Erfassungszeitraum anschließend als gesperrt angezeigt wird.
-
-Die Unterschiede zwischen den einzelnen Abschlussaktionen werden unter [[28 - Deaktivieren, Sperren und Löschen|28-Deaktivieren-Sperren-und-Loeschen]] erläutert.
-
-## Deaktiviert
-
-**Deaktiviert** kann abhängig vom Zusammenhang unterschiedliche Bedeutungen haben.
-
-### Datenerfassungsgerät
-
-Bei einem Datenerfassungsgerät bedeutet ein deaktivierter Zustand, dass das Gerät aktuell nicht für eine neue Zuordnung zur Verfügung steht.
-
-### Erfassungszeitraum
-
-Bei einem Erfassungszeitraum gibt es die Aktion **„Remote deaktivieren“**.
-
-Damit wird die Deaktivierung des Erfassungszeitraums im angebundenen Remote-System angestoßen. Dies ist eine andere Aktion als das lokale Sperren eines Erfassungszeitraums.
-
-**Wichtig:**
-
-**Lokal sperren** und **Remote deaktivieren** sind nicht dasselbe.
-
-Die genauen Voraussetzungen, Auswirkungen und möglichen Folgeschritte werden unter [[28 - Deaktivieren, Sperren und Löschen|28-Deaktivieren-Sperren-und-Loeschen]] beschrieben.
 
 ## Lokal
 
@@ -170,8 +141,7 @@ An diesen Informationen können Sie erkennen, wann die Patientendaten zuletzt ak
 
 Ein System kann beispielsweise erreichbar sein, obwohl bestimmte angezeigte Informationen aus einer früheren Aktualisierung stammen.
 
-Weitere Informationen finden Sie unter [[26 - URZ, DMZ und Datenaktualität|26-URZ-DMZ-und-Datenaktualitaet]]
-
+Weitere Informationen finden Sie unter [[21 - Patientenansicht|21-Patientenansicht]]
 ## URZ-Status
 
 Im watchReceiver wird ein **URZ-Status** angezeigt. Je nach aktuellem Zustand können dort beispielsweise Werte wie **online**, **nicht erreichbar** oder **unbekannt** erscheinen.
@@ -180,7 +150,7 @@ Der URZ-Status gibt dem Benutzer einen Hinweis darauf, ob der zugehörige entfer
 
 Ein Status wie **„nicht erreichbar“** bedeutet nicht automatisch, dass Daten verloren gegangen sind.
 
-Die Bedeutung der einzelnen Anzeigen und sinnvolle Schritte bei einer Störung werden auf der Seite [[26 - URZ, DMZ und Datenaktualität|26-URZ-DMZ-und-Datenaktualitaet]] genauer beschrieben.
+Die Bedeutung der einzelnen Anzeigen und sinnvolle Schritte bei einer Störung werden auf der Seite [[25 - Statusanzeigen und Badges|25-Statusanzeigen-und-Badges]] genauer beschrieben.
 
 ## EDC
 
